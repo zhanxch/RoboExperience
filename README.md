@@ -1,6 +1,8 @@
-# RoboRAG
+# RoboExperience
 
-**Retrieval-Augmented In-Context Learning for Robot Control**
+**Experience retrieval for in-context robot control**
+
+原名 RoboRAG；Python 包名仍为 `roborag`。以“经验”为主语、实现与 RAG 的关系及当前证据：见 [essay](docs/essay.md)（English）。
 
 RoboRAG 探索如何为机器人持续选择有用的上下文：执行前构建长期经验库，执行中维护独立的短期经验库，再将两路检索结果提供给具有 in-context learning（ICL）能力的策略模型。
 
