@@ -64,6 +64,8 @@
 | `store_laptop_and_headphones` | `artifacts/generalization-v3-full/store_laptop_and_headphones` | 同上 | 同上 |
 
 > RoboDojo Generalization 完整名单（`experiments/robodojo-generalization-test-suite-v1.json`）共 12 个基础任务；其中 `push_T` 在 `experiments/generalization/remaining-v3-20261029.json` 中作为已完成外部参考登记，不在本分支 `rag_tasks.py` 的运行列表内。
+>
+> 如需适配新的 benchmark 或新 task，可直接运行 `/goal 适配优化这个库到指定task`。
 
 ---
 
