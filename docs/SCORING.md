@@ -1,6 +1,6 @@
 # 任务评分与结果说明
 
-本项目使用 HumanoidDojo-Benchmark 的原生任务规则与物理观察器，覆盖 40 个任务、129 个评分阶段。任务对应关系见 [任务编号表](TASK_NUMBERING.md)。
+本项目使用 HumanoidDojo-Benchmark 的原生任务规则与物理观察器，覆盖 40 个任务、129 个评分阶段。任务对应关系见 [任务与命令](TASK_COMMANDS.md)。
 
 ## 阶段分
 
