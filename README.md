@@ -1,280 +1,435 @@
-# RoboExperience (`refactor/v3-generalization`)
+# RoboRAG: Interaction-Aware Retrieval-Augmented Manipulation
 
-`refactor/v3-generalization` 分支实现了一套面向 **RoboDojo 双臂操作仿真（ARX X5）** 的经验驱动 Agent 执行框架：由单个持久化 Codex Agent 通过本地 **MCP（Model Context Protocol）** 工具观察现场图像与本体状态、按需查阅结构化历史示范经验库、编写面向当前场景的执行计划，并以 25 Hz 短动作段闭环控制机器人，最终由 RoboDojo 原生评价器判定任务结果。
+## HumanoidDojo 适配与评测
 
-> 说明：本分支从原始 v3 折衣工作流重构而来，并将完整示范查阅与执行流程扩展到 RoboDojo Generalization 任务集。为保持兼容性，源码包名（`roborag`）以及部分脚本/参数命名（如 `run_rag_mcp.py`、`--no-rag`）仍沿用历史名称，但当前实现不再采用早期双库/检索增强生成（RAG）路线，也不包含阶段门控或自动重放。
+面向人形机器人操作任务的经验检索与自主评测框架。
 
----
+本分支在原有 [RoboExperience](https://github.com/zhanxch/RoboExperience)  项目基础上增加 [HumanoidDojo-Benchmark](https://github.com/HumanoidDojo/HumanoidDojo-Benchmark) 的环境适配和测评代码。系统从两条完整专家演示中提取阶段经验，由 GPT-6-Astra high 根据实时观测检索经验、生成计划并调用动作工具，通过 **GR00T WBC** 控制 G1 机器人，最终由 Benchmark 原生物理观察器与阶段评分规则判定结果。
+
+项目提供专家经验构建、环境与相机接入、运动学与动作转换、模型工具循环、阶段评分以及多轮评测。场景资产、专家数据集、GR00T 权重和 Isaac Sim 作为外部依赖安装；API 凭据通过环境变量配置。
+
+详细说明见 [使用文档](docs/README.md)，包括安装、任务接口、控制、评分和运行恢复。
 
 ## 核心架构与工作流
 
-每个仿真回合由三个协作进程组成（外加可选的只读监控进程）：
+系统由策略进程与独立的仿真／渲染进程组成：
 
-1. **仿真进程（`src/roborag/rag_sim.py`）**
-   - 在 `sim_python`（Isaac Sim 5.1 + RoboDojo）下以无头模式运行双臂 ARX X5 环境。
-   - 通过隔离临时工作目录中的 `obs/`（`head.png`、`wrist_l.png`、`wrist_r.png`、`state.json`）与 `inbox/` / `outbox/` 交换观测、动作和几何测量请求。
-   - 仅暴露当前 RGB、相机标定与本体状态，不向策略暴露物体真值；任务终止与成败完全由原生评价器写入 `_result.json`。
-2. **本地 MCP 服务（`src/roborag/mcp/`，兼容入口 `roborag.rag_mcp`）**
-   - 在 `policy_python` + `.runtime/mcp`（`mcp==2.3.0`）下提供本地 Streamable HTTP `/mcp` 服务。
-   - 负责加载任务经验库、校验工具参数、转发执行/测量请求并记录完整审计日志（`mcp-calls.jsonl`）。
-3. **持久化 Agent 进程（`src/roborag/hexashell_agent.py`）**
-   - 通过 `bwrap` 隔离挂载命名空间运行单个 Codex CLI 会话（`COMPARE_CODEX_BIN`），接入本地 `/mcp`。
-   - Agent 仅可访问其临时工作目录及只读 Python 计算包，无法读取仓库源码、仿真器实现或评测真值。
-4. **独立只读监控（`src/roborag/interaction_monitor.py`，可选）**
-   - 在独立终端实时读取回合目录与交换区日志，展示当前计划、动作子目标、预期反馈和原生结果；不调用模型、不写工作目录，也不参与控制。
+1. **经验构建**：读取完整专家轨迹的时间对齐观测，生成阶段划分和条件性 lessons，并通过 RoboExperience 构建可检索经验图。
+2. **策略决策**：GPT 读取当前 RGB、本体状态和接触反馈，检索相关历史证据，记录面向当前环境的计划，再生成短动作段。
+3. **动作执行**：工具层检查参数，利用 IK 辅助手掌目标求解，将 36 维指令交给 GR00T WBC 跟踪。每段执行后返回新的观测与执行回执。
+4. **物理与视觉**：MuJoCo 负责物理仿真；Isaac Sim 同步机器人和物体状态，提供 RTX 实时 RGB-D。模型推理和经验检索期间物理暂停。
+5. **评分与学习**：原生观察器采集阶段、约束及终态证据。每轮结果完整保存后生成执行 lessons，成功和失败经历写入新的任务经验库，供下一轮检索。
 
-### 暴露的 MCP 工具
+```text
+两条专家演示 → 历史观测 → 阶段与 lessons → 任务经验图
+                                             ↓ 检索
+实时 RGB-D / 本体状态 / 手部是否接触 → GPT 决策 → 计划与动作参数
+           ↑                                  ↓
+           └──── 执行反馈 ← MuJoCo ← GR00T WBC ← command36 / IK
+                              ↓
+                     原生阶段评分与结果保存
+                              ↓
+                     执行 lessons → 下一轮经验库
+```
 
-| 工具名 | 作用 | 说明 |
-| --- | --- | --- |
-| `observe` | 获取当前 RGB 与本体状态 | 支持 `head`、`wrist_l`、`wrist_r` 及 `calibration=true`；不推进仿真步数。 |
-| `measure_scene` | 衣物边界/桌面平面几何测量 | **仅 `fold_clothes` 注册**，复用 HexaShell RGB 测量（`cloth_landmarks` / `table_xy`），不消耗控制步数。 |
-| `retrieve_evidence` | 查询历史示范概览或片段 | 本地词法 + 显式条件匹配（无在线检索模型调用），默认返回 1–2 条参考（6,000 字符预算）；`arm` 兼容 `left`/`right`/`both`/`左臂`/`右臂`/`双臂`。 |
-| `read_action_reference` | 按需展开指定示范片段 | 通过 `source=<graph_id>:<phase_id>` 和 `section`（`start`/`end`/`close`/`open`）展开历史前后状态、位移/夹爪摘要、历史头部图像；完整库支持 `include_actions=true` 读取原始 14D 动作。 |
-| `record_plan` | 记录面向当前场景的计划 | 运动前必须调用；记录 `current_scene`、`steps`、`adaptation` 并落盘为 `gpt-plan.json`。不要求按历史示范节点顺序执行。 |
-| `execute_chunk` | 执行短动作段并返回新观测 | 默认 `delta` 控制器，单次 **1–24 行**（25 Hz），支持三选一输入或 `return_home=true`。 |
+策略端的 MCP 工具由 Python 模型循环直接调用；仿真端通过本地 Unix socket 接收请求。每轮创建新的 MuJoCo 环境并恢复指定冻结初态。同一串行 worker 复用独立的 Isaac 进程，恢复相同任务场景，或在任务入口变化时重新加载对应 USD。
 
-### 动作执行协议（`--controller delta`，默认）
+### 模型工具接口
 
-- `execute_chunk` 要求在 `actions`、`segments`、`targets` 中三选一（或在撤离物体后使用 `return_home=true` 将双臂归位）：
-  - **`actions`**：直接提供 1–24 行 14 维 world `link6` delta 动作 `[L dx,dy,dz,rx,ry,rz,gripper, R dx,dy,dz,rx,ry,rz,gripper]`（平移单位 m，旋转为世界系旋转向量 rad，夹爪 `0`=闭合 / `1`=张开）。
-  - **`segments`**：重复动作行的无损简写 `[{delta: [...14], repeat: N}, ...]`，总展开行数 ≤ 24。
-  - **`targets`**：按指尖 TCP 目标段 `[{steps: N, left: {tcp_xyz, quaternion_wxyz, gripper}, right: {...}}]` 提交，由 `src/roborag/action_targets.py` 确定性换算（`link6` 局部 `+X` 方向 `0.145 m` 偏置）并线性插值编译为同等 14D delta 行，总步数 ≤ 24。
-- **执行前校验与中止边界**：每臂单步平移范数 ≤ `0.035 m`、世界旋转向量范数 ≤ `0.35 rad`，超限或超长在执行前拒绝（不自动延长或拆包续跑）；执行中若实测平移跟踪误差超过 `4 cm`，自动中止该段剩余行并返回当前 RGB 与状态回执。
-- `--controller tcp`（1–8 个绝对指尖 TCP 路点 + 局部 IK）仅保留为 `stack_blocks` 的早期实验选项。
+工具定义位于 [`legacy/tools.py`](src/roboexperience_dojo/legacy/tools.py) 和 [`legacy/planning.py`](src/roboexperience_dojo/legacy/planning.py)。
 
----
+| 工具 | 主要输入 | 功能 |
+|---|---|---|
+| `observe` | 无 | 获取当前图像、本体状态、手部是否接触和控制反馈；不推进物理 |
+| `measure_pixels` | `pixels`, `observation_id` | 测量模型指定的 1–8 个当前图像像素，返回可见表面在躯干坐标系中的位置 |
+| `retrieve_evidence` | `goal`, `observation`, `mode`, `arm` | 按当前任务和情境检索计划级或动作级经验 |
+| `read_action_reference` | `source`, `section` 等 | 展开专家阶段的历史证据和图像 |
+| `read_development_experience` | `source`, `images` | 展开执行经历、反馈及 lessons |
+| `record_plan` | `current_scene`, `steps`, `adaptation` | 记录当前计划和采用的经验引用；运动前必须完成 |
+| `nominal_kinematics` | `side`, `delta_xyz`, `rotation_vector` | 查询名义手掌运动学及相对目标信息 |
+| `solve_palm_target` | `side`, `position_torso`, `quaternion_wxyz`, `orientation` 等 | 求解手掌目标，返回候选 command36；不执行动作 |
+| `execute_target` | `command`, `steps`, `intent`, `observation_id` | 从最近接受的 command36 插值到目标并执行 |
+| `execute_chunk` | `actions`, `intent`, `observation_id` | 执行 1–100 行完整 command36，返回新观测和回执 |
 
-## 支持的任务
+当前观测与历史经验分别标记。隐藏物体真值、目标区域真值和评分内部证据仅用于环境评分及审计，不作为模型的观测输入。历史轨迹作为决策参考，动作由模型根据当前观测重新生成。
 
-`src/roborag/rag_tasks.py` 当前注册了 **11 个任务**（均支持 `standard` 与 `random` 两种场景变体，其中 `random` 对应 RoboDojo 的 `<task>_random`）：
+## 支持的任务与编号
 
-| 任务 | 默认经验库路径 | 提示词组合 | 备注 |
-| --- | --- | --- | --- |
-| `fold_clothes` | `artifacts/fold-v3-full` | `prompts/fold_clothes.txt` + `prompts/robot.delta.txt` | 额外启用 `measure_scene` |
-| `stack_blocks` | `data/graph-bank/v1` | `prompts/stack_blocks.delta.txt`（或 `.tcp.txt`） | 泛化批跑协议使用 `artifacts/generalization-v3-full/stack_blocks` |
-| `stack_bowls` | `artifacts/generalization-v3-full/stack_bowls` | `prompts/<task>.txt` + `prompts/robot.generalization.delta.txt` | 9 个新增 Generalization 任务之一 |
-| `pack_objects_into_box` | `artifacts/generalization-v3-full/pack_objects_into_box` | 同上 | 同上 |
-| `hang_mugs` | `artifacts/generalization-v3-full/hang_mugs` | 同上 | 同上 |
-| `sweep_blocks` | `artifacts/generalization-v3-full/sweep_blocks` | 同上 | 同上 |
-| `pour_liquid_into_cup` | `artifacts/generalization-v3-full/pour_liquid_into_cup` | 同上 | 同上 |
-| `make_toast` | `artifacts/generalization-v3-full/make_toast` | 同上 | 同上 |
-| `arrange_largest_number` | `artifacts/generalization-v3-full/arrange_largest_number` | 同上 | 同上 |
-| `sort_nesting_dolls_by_size` | `artifacts/generalization-v3-full/sort_nesting_dolls_by_size` | 同上 | 同上 |
-| `store_laptop_and_headphones` | `artifacts/generalization-v3-full/store_laptop_and_headphones` | 同上 | 同上 |
+接入四个场景、40 个公开任务，共 129 个评分阶段：
 
-> RoboDojo Generalization 完整名单（`experiments/robodojo-generalization-test-suite-v1.json`）共 12 个基础任务；其中 `push_T` 在 `experiments/generalization/remaining-v3-20261029.json` 中作为已完成外部参考登记，不在本分支 `rag_tasks.py` 的运行列表内。
->
-> 如需适配新的 benchmark 或任务，可直接运行 `/goal 适配并优化 https://github.com/zhanxch/RoboExperience/tree/refactor/v3-generalization 到 <目标 benchmark/task>`。
-
----
+| 场景 | 公开编号 | 原生场景标识 | 任务范围 |
+|---|---|---|---|
+| 家庭 | H01–H10 | `reference_apartment` | 抱箱、物品搬运、开门、收纳及手脚协同 |
+| 办公室 | O01–O10 | `office` | 文具操作、抽屉和柜门、推椅及白板擦除 |
+| 零售 | R01–R10 | `retail` | 扫码、商品与购物篮搬运、冰柜及购物车操作 |
+| 工厂 | I01–I10 | `factory` | 零件转移、纸箱搬运、仓库门及推车操作 |
 
 ## 环境准备
 
-本分支依赖两个独立的 Python 环境（仿真器与策略端分离，避免修改 Isaac Sim 依赖）以及外部仿真资产和已登录的 Codex CLI：
+### 1. 依赖与资源
 
-1. **配置 `local.runtime.json`**
-   复制模板并填入本机绝对路径（该文件已被 `.gitignore` 忽略）：
-   ```bash
-   cp local.runtime.example.json local.runtime.json
-   ```
-   字段说明：
-   - `sim_python`：Isaac Sim 5.1 / RoboDojo 仿真 Python 解释器
-   - `policy_python`：策略与 MCP Python 解释器（Python ≥ 3.10，需含 `h5py`、`numpy`、`scipy`、`Pillow`、`jsonschema`、`psutil` 等）
-   - `upstream`：`vendor/RoboICL` 路径（含锁定的 RoboDojo / IsaacLab / cuRobo 子模块）
-   - `assets`：RoboDojo 资产目录（需同步就位于 `data/Assets`）
-   - `sim_library`：仿真环境的 `lib/` 目录（用于加载 `libstdc++.so.6`）
+策略端要求 Python 3.10+。仿真端使用包含 Isaac Sim 5.1、MuJoCo 3.3.1 和 ONNX Runtime 的独立 Python 环境，并需要支持 RTX 渲染的 NVIDIA GPU。
 
-2. **外部运行依赖**
-   - `vendor/HexaShell`：提供运动学适配器和折衣视觉测量工具。
-   - `bwrap`（`/usr/bin/bwrap`）：隔离运行 Agent 进程。
-   - 已登录的 Codex CLI：通过环境变量 `COMPARE_CODEX_BIN` 指定可执行文件路径（未设置时默认回退到 `/home/zxc/.local/bin/codex`）。
+| 资源 | 下载或源码地址 | 用途 |
+|---|---|---|
+| Benchmark | [HumanoidDojo-Benchmark](https://github.com/HumanoidDojo/HumanoidDojo-Benchmark) | 环境加载、任务映射、物理观察器和评分规则 |
+| 环境数据 | [HumanoidDojo-Scenes](https://huggingface.co/datasets/HumanoidLab/HumanoidDojo-Scenes) | 四场景 USD、MuJoCo 模型及冻结初态 |
+| 专家数据 | [HumanoidDojo](https://huggingface.co/datasets/HumanoidLab/HumanoidDojo) | 专家轨迹、视频与元数据 |
+| 经验检索 | [RoboExperience](https://github.com/zhanxch/RoboExperience) | `make_graph` 与 `GraphRetriever` |
+| 底层控制 | [GR00T WholeBodyControl](https://github.com/NVlabs/GR00T-WholeBodyControl) | Balance / Walk 策略和权重 |
+| 渲染运行时 | [Isaac Sim 5.1](https://docs.isaacsim.omniverse.nvidia.com/5.1.0/installation/index.html) | RTX 实时相机 |
 
-3. **安装独立的 MCP 依赖**
-   仅安装到 `.runtime/mcp`，不影响仿真环境：
-   ```bash
-   <policy_python> -m pip install --target .runtime/mcp -r experiments/rag-mcp-requirements.txt
-   ```
+环境包为 `scenes/v1.0/full40-render-control-assets.tar.gz`。下载、组装、冻结初态解包及权重安装步骤见 [INSTALL.md](docs/INSTALL.md)。需授权的资源使用对应服务的访问凭据。
 
----
+### 2. 获取代码与安装
 
-## 经验库准备与校验
-
-当前默认使用**完整示范经验库**（`BankStore`，包含 `bank.json`、`graphs/*.json`、`execution-index.json` 及对应的校验后 TRAIN HDF5 轨迹）。历史裁剪版独立 SOP 包（`SOPStore`，含 `manifest.json`）仅保留为显式 `--bank` 对照选项。
-
-### 1. Generalization 任务：下载示范、构建并预检经验库
-
-**单任务流程：**
+本分支在 RoboExperience 仓库中的名称为 `roboexperience-dojo` 分支。将该分支克隆到独立目录：
 
 ```bash
-# 1) 下载固定版本 TRAIN 示范（默认校验 LFS SHA256）
-<policy_python> scripts/fetch_demonstrations.py \
-  --task stack_bowls --episodes 0,1,2
+git clone --branch roboexperience-dojo --single-branch \
+  https://github.com/zhanxch/RoboExperience.git RoboExperience-HumanoidDojo
+cd RoboExperience-HumanoidDojo
 
-# 2) 构建完整覆盖的经验库（离线调用标注并生成检索索引）
-<policy_python> scripts/build_graph_bank.py \
-  --manifest data/runtime-data/stack_bowls/train/sources-0-1-2.json \
-  --output artifacts/generalization-v3-full/stack_bowls \
-  --model gpt-6-astra --effort xhigh --require-full-coverage
-
-# 3) 离线预检（验证 SHA256、阶段全覆盖、14D 动作块与相机帧可读性）
-<policy_python> scripts/verify_generalization_bank.py \
-  --task stack_bowls \
-  --bank artifacts/generalization-v3-full/stack_bowls \
-  --output results/generalization-stack_bowls-bank-preflight.json
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install --upgrade pip
+python -m pip install -e '.[dataset,simulation]'
 ```
 
-**批量准备 9 个新增 Generalization 任务：**
+同一项目内包含原有 `src/roborag` 经验图与检索核心，以及新增的 `src/roboexperience_dojo` 环境和评测适配。上述一次安装即可使用两部分代码，无需另外克隆或配置 RoboExperience。按照 [安装指南](docs/INSTALL.md) 准备 Benchmark、场景和控制器资源。
+
+`roboexperience-dojo` 是安装本项目时生成的命令行入口，指向 `roboexperience_dojo.cli:main`；它不是另一套项目。也可以用 `python -m roboexperience_dojo.cli` 调用相同接口。
+
+推荐部署目录如下：
+
+```text
+workspace/
+├── RoboExperience-HumanoidDojo/
+│   ├── src/roborag/            # 原有经验图、检索与机器人框架
+│   ├── src/roboexperience_dojo/ # HumanoidDojo 环境与评测适配
+│   └── scripts/               # 原有入口与新增评测脚本
+├── HumanoidDojo-Benchmark/     # Benchmark 环境与评分源码
+├── full40-delivery/            # 组装后的运行资源
+├── physics/full40/             # 物理模型与初始状态
+├── experience/                 # 按任务组织的经验库
+└── runs/                       # 评测输出
+```
+
+部署到新机器后，复制配置模板并填写该机器上的实际路径，同时配置 API 环境变量和 `ISAAC_PYTHON`。场景、控制器权重、已生成经验库和评测结果需要按需单独准备，Git 克隆只取得代码、文档及附带的 H01 专家示例。
+
+`ISAAC_PYTHON` 指向可直接运行 Python 命令的 Isaac 解释器或启动器；策略进程通过该路径创建仿真 worker。先完成基础设施预检，再启动正式评测。
+
+### 3. 配置模型 API
 
 ```bash
-# 批量下载 9 个任务的 TRAIN 0,1,2 示范
-<policy_python> scripts/prepare_generalization_sources.py \
-  --output runs/gen-sources
-
-# 在指定前置批次结束后顺序构建 9 个任务的完整经验库
-<policy_python> scripts/prepare_generalization_banks.py \
-  --sources runs/gen-sources \
-  --after-batch runs/<previous-batch> \
-  --output runs/gen-banks
+export GPT_BASE_URL="https://your-responses-endpoint.example/v1"
+export GPT_API_KEY="your-api-key"
+export GPT_MODEL="gpt-6-astra"
+export GPT_REASONING_EFFORT="high"
+export GPT_TIMEOUT_SECONDS="600"
+export ISAAC_PYTHON="/absolute/path/to/isaac/python"
 ```
 
-### 2. `fold_clothes`：恢复完整 v3 经验库
+接口须支持 Responses 图像输入、结构化工具调用及所配置模型。密钥读取优先级为 `GPT_API_KEY` → `OPENAI_API_KEY` → `GPT_TOKEN` → `GPT_SK`；地址读取优先级为 `GPT_BASE_URL` → `OPENAI_BASE_URL`。凭据不写入项目配置或日志。[`.env.example`](.env.example) 提供变量模板，程序不自动加载 `.env` 文件。
 
-若本机保留原始 v3 回合日志与 TRAIN 数据，可通过下述脚本逐字节恢复 `artifacts/fold-v3-full`：
+### 4. 配置任务
 
 ```bash
-<policy_python> scripts/restore_v3_evidence.py \
-  --baseline-episode /path/to/original-v3/seed1-standard-l0 \
-  --data /path/to/data
+cp configs/h01.example.json configs/h01.local.json
 ```
 
-### 3. 本地经验库浏览与重建索引（可选）
+编辑资源路径后使用该配置。以下为完整示例，`/absolute/...` 均需替换为实际路径：
+
+```json
+{
+  "benchmark_bundle": "/absolute/workspace/full40-delivery/bundle",
+  "scenes": "/absolute/workspace/physics/full40",
+  "task": "H01",
+  "controller": "groot",
+  "trial": 1,
+  "experience_bank": "/absolute/workspace/experience/H01/bank.json",
+  "camera": "isaac",
+  "max_model_calls": 250,
+  "max_control_steps": 9000,
+  "record_replay": false,
+  "save_observation_images": false,
+  "scoring_profile": "phase_completion",
+  "execution_profile": "legacy_full40"
+}
+```
+
+| 字段 | 含义 |
+|---|---|
+| `benchmark_bundle` | 官方组装后的运行目录，包含代码、编号映射、USD 和控制器资源 |
+| `scenes` | 冻结物理任务目录，其子目录使用运行源编号 |
+| `task` | 公开任务编号，必须与经验库任务一致 |
+| `trial` | 冻结初态槽位，范围 0–19；多轮入口每轮恢复同一指定槽位 |
+| `experience_bank` | 已构建并提交的任务经验库 `bank.json` |
+| `controller` | 固定为 `groot` |
+| `camera` | 正式评测使用 `isaac` |
+| `max_model_calls` | 每轮模型请求预算，包含可重试的失败请求 |
+| `max_control_steps` | 每轮控制步预算；50 Hz 下 9,000 步对应 180 秒 |
+| `record_replay` | 是否保存离线重渲染状态，默认 `false` |
+| `scoring_profile` | 默认 `phase_completion`，使用原生阶段完成评分 |
+| `execution_profile` | 正式执行配置标识 `legacy_full40` |
+
+正式执行会保存必要的决策证据图用于 lessons，独立于 `save_observation_images` 这一兼容配置字段；该字段为 `false` 不会禁用决策证据。
+
+## HumanoidDojo-Benchmark 接口
+
+### 资源目录约定
+
+```text
+full40-delivery/bundle/
+├── python/full40.py                 # 原生环境加载入口
+├── task-numbering.json              # 公开编号与运行源编号映射
+├── runtime_assets/tools/            # 原生物理观察器与评分组件
+├── runtime_assets/humanoidbench/    # 仿真环境、GR00T 与视觉映射
+└── figure_dojo/                     # Isaac 场景与任务 USD 入口
+
+physics/full40/<运行源编号>/
+├── task.json                       # 任务对象、场景和初始状态配置
+├── model.mjb                       # 编译后的 MuJoCo 模型
+└── initial-00.npz … initial-19.npz # 冻结初态
+```
+
+### 环境加载与生命周期
+
+| 接口 | 输入与职责 | 输出或约束 |
+|---|---|---|
+| `BenchmarkInstallation(bundle, scenes)` | 读取外部运行目录和任务目录 | 检查依赖是否兼容，以及 40 个任务的编号是否正确对应 |
+| `installation.task(task, trial)` | 公开编号、初态槽位 | 返回任务编号、场景及任务定义，并检查模型与初始状态是否匹配 |
+| `installation.activate()` | 已验证的安装目录 | 加载原生 `python/full40.py` |
+| 原生 `load_environment(spec)` | `task.json` 定义及模型路径 | 创建实际 `SceneEnv`、MuJoCo 模型和数据 |
+| `restore_physics(env, case)` | 预设初始状态及其配置 | 恢复机器人、物体、控制、约束和任务扩展状态 |
+| `NativeEnvironment` | 安装对象、任务、初态、渲染器及预算 | 组合 GR00T、相机、评分和可选状态记录器 |
+| `NativeEnvironment.close(reason, invalid=...)` | 结束原因与运行有效性 | 完成评分并保存记录，再关闭环境 |
+
+实现位于 [`benchmark.py`](src/roboexperience_dojo/benchmark.py)。正式模型入口通过 [`RemoteBackend`](src/roboexperience_dojo/legacy/remote.py) 使用以下操作：
+
+- `state()` / `image()`：读取最近观测和图像。
+- `measure_pixel(u, v)`：查询当前深度测量。
+- `execute(rows)`：提交经过工具层检查的 command36 行，并等待明确执行回执。
+- `finish(reason, invalid=False)`：结束回合，返回结果并确认记录已完整保存。
+
+环境、相机与评分统一使用映射后的运行源编号。相机从对应任务 USD 建立视觉场景，根据 `dual_render.json` 同步机器人及任务物体；Isaac 仅负责渲染，物理由 MuJoCo 推进。
+
+只读检查示例：
 
 ```bash
-python3 scripts/graph_bank.py reindex --bank artifacts/generalization-v3-full/stack_bowls --data-root data
-python3 scripts/graph_bank.py serve --bank artifacts/generalization-v3-full/stack_bowls --port 8772
+roboexperience-dojo inspect-benchmark \
+  --bundle /absolute/workspace/full40-delivery/bundle \
+  --scenes /absolute/workspace/physics/full40 \
+  --task H01 --trial 1
 ```
 
----
+该命令检查任务、模型和初始状态是否正确对应，不启动模型或推进仿真。资源缺失或配置不匹配时会提示错误。
+
+### 评分接入
+
+[`StageOnlyRuntime`](src/roboexperience_dojo/stage_runtime.py) 根据 `env.scene` 和 `env.task['id']` 选择官方 `SceneScoringObserver`，并以同一任务键初始化 `TaskScorer`。I01–I03 使用官方工业零件专用观察器。每个原生物理步调用 `capture_step()`，评分采样调用 `tick()`；满足原生结束条件后执行 `finish()`、冻结和 `finalize()`，再由原生 `_scored_outcome()` 分类结果。
+
+评分采用 HumanoidDojo-Benchmark 的原生阶段规则，相关实现位于 [`vendor/phase_completion`](src/roboexperience_dojo/vendor/phase_completion)。
+
+- 阶段完成获得该阶段完整预算，明确未完成为 0，未知保留 `null`。
+- 有效失败保留已完成阶段的过程分；质量指标和重抓事件不扣分。
+- 成功仍须满足原生终态和约束；过程分 100 不自动等于任务成功。
+- 系统无效、缺测和待复核不以 0 分冒充有效失败。
+
+结果状态包括 `PASS`、`FAIL`、`BUDGET_EXHAUSTED`、`ERROR`、`REVIEW` 和 `INTERRUPTED`，具体含义见 [任务评分说明](docs/SCORING.md)。`full40_native` 可用于接入完整原生评分生命周期；本项目默认使用精简的 `phase_completion` 生命周期，保存阶段证据而不生成额外的运动质量记录。
+
+## 经验库准备与检索
+
+每个任务以两条不同的完整专家演示初始化。每条轨迹记录任务编号、任务说明、数据来源、起止帧及成功验证情况。经验提取由三个阶段组成：
+
+1. 按时间窗口描述可见变化，保留证据帧引用。
+2. 将演示划分为覆盖首尾的 2–8 个连续阶段，记录情境、动作意图和反馈。
+3. 为各阶段生成 1–3 条 lessons，包含适用条件、建议、下次需检查的反馈和支持证据；分别标记观察事实、建议及原因假设。
+
+阶段记录检查通过后，通过 RoboExperience 的 `make_graph` 构建经验图，并由 `GraphRetriever` 按任务与当前情境检索。阶段顺序表示历史执行顺序；策略依据当前观测选择和调整动作。经验构建与检索不更新模型权重。
+
+### 使用附带的 H01 示例
+
+仓库包含 [两条完整 H01 专家演示](examples/H01/README.md) 及采样图像，可直接生成经验库：
+
+```bash
+roboexperience-dojo build-experts \
+  --manifest examples/H01/expert-01/demo.json examples/H01/expert-02/demo.json \
+  --output /absolute/workspace/experience/H01
+```
+
+成功构建后产生 `bank.json` 和 `COMMITTED.json`。来源成功标签与当前 Benchmark 验证状态分别保存。
+
+### 导入其他任务的专家轨迹
+
+从 [HumanoidDojo 数据集](https://huggingface.co/datasets/HumanoidLab/HumanoidDojo) 获取同一公开任务的两条完整轨迹、对应视频和元数据。LeRobot 导入器需要 `ffmpeg` 和 `ffprobe`：
+
+```bash
+roboexperience-dojo import-lerobot \
+  --parquet /absolute/data/episode_000000.parquet \
+  --video /absolute/data/episode_000000.mp4 \
+  --info /absolute/data/meta/info.json \
+  --task H02 --instruction '把桌上的碗放进厨房水池' \
+  --verification-label 'source-reported-success; current benchmark unverified' \
+  --source-success true \
+  --output /absolute/experience-input/H02-demo1
+```
+
+对另一条演示重复导入，使用独立的 `H02-demo2` 输出目录，然后构建：
+
+```bash
+roboexperience-dojo build-experts \
+  --manifest /absolute/experience-input/H02-demo1/demo.json /absolute/experience-input/H02-demo2/demo.json \
+  --output /absolute/workspace/experience/H02
+
+roboexperience-dojo export-graphs \
+  --bank /absolute/workspace/experience/H02/bank.json \
+  --output /absolute/experience-graphs/H02
+```
+
+导入器检查机器人状态格式、视频帧数和帧率，确保数据与画面按时间对应。自定义数据格式可按 [经验接口](docs/EXPERIENCE.md) 提供清单。明确失败的记录不能作为专家成功导入；正式构建需要明确来源成功标签，且保留其验证范围。
+
+## 动作与底层控制
+
+工具与进程调用约定见 [控制与观测接口](docs/CONTROL_INTERFACE.md)。
+
+GPT 通过工具生成手掌目标或完整关节指令。`solve_palm_target` 以最近接受的 command36 为基准，求解指定手臂的候选关节目标；模型随后通过执行工具提交动作。IK 支持保持姿态和自由姿态位置求解，不执行运动或替模型选择抓取点。
+
+GR00T WBC 采用上下肢解耦控制：手部与手臂跟踪模型指定的目标，下肢由 Balance / Walk 策略实现平衡和移动；腰部名义关节通过 FK 转换为躯干姿态条件。运行时检查机器人几何与掌心偏移，并应用手臂动力学偏置补偿。
+
+### command36 布局
+
+关节角及朝向单位为 rad，移动速度为 m/s，身体高度为 m。下标采用 Python 半开区间：
+
+```text
+[ 0: 7] left_hand:  thumb_0, thumb_1, thumb_2, middle_0, middle_1, index_0, index_1
+[ 7:14] right_hand: thumb_0, thumb_1, thumb_2, index_0, index_1, middle_0, middle_1
+[14:21] left_arm:  shoulder_pitch, shoulder_roll, shoulder_yaw, elbow,
+                  wrist_roll, wrist_pitch, wrist_yaw
+[21:28] right_arm: shoulder_pitch, shoulder_roll, shoulder_yaw, elbow,
+                  wrist_roll, wrist_pitch, wrist_yaw
+[28:31] waist: roll, pitch, yaw
+[31]    base_height
+[32]    forward_velocity
+[33]    lateral_velocity
+[34]    turning_flag       # 0 或 1
+[35]    target_yaw         # 世界坐标系朝向
+```
+
+控制频率为 50 Hz，MuJoCo 原生步长为 0.002 s，每个完整控制步包含 10 个物理步。单段允许 1–100 行指令。整段动作在执行前检查，拒绝动作不推进物理；原生终止可截断尚未执行的动作。传输后执行状态不确定时结束该轮，防止重复执行。
 
 ## 运行与监控
 
-以下命令均在仓库根目录使用 `<policy_python>` 执行；输出目录必须不存在（拒绝覆盖已有实验记录）。
+以下命令在本仓库根目录、已安装本包的策略 Python 环境中执行。配置路径必须有效，输出目录必须不存在。
 
-### 1. 运行单个回合（`scripts/run_rag_mcp.py`）
-
-```bash
-# 示例一：运行 Generalization 任务（例如 stack_bowls）
-<policy_python> scripts/run_rag_mcp.py \
-  --task stack_bowls --variant standard --layout 0 --seed 1 \
-  --controller delta --model gpt-6-astra --effort xhigh \
-  --max-wall-seconds 5400 \
-  --output runs/stack_bowls-s1-std-l0
-
-# 示例二：运行 fold_clothes
-<policy_python> scripts/run_rag_mcp.py \
-  --task fold_clothes --variant standard --layout 0 --seed 1 \
-  --controller delta --model gpt-6-astra --effort xhigh \
-  --max-wall-seconds 1800 \
-  --output runs/fold-s1-std-l0
-```
-
-常用参数：
-- `--bank <path>`：显式指定经验库目录（默认按任务自动选择；也可传入归档的 SOP 包目录）。
-- `--no-rag`：无经验对照组开关，保持完全相同的机器人接口和规划流程，但 `retrieve_evidence` 返回空经验。
-
-### 2. 运行冻结的 50 场景 Generalization 评测（`scripts/run_generalization_task.py`）
-
-该脚本严格读取 `experiments/generalization/remaining-v3-20261029.json` 与 `experiments/generalization/cases-seed1-50.json`（seed 1，standard 25 例 + random 25 例），并在启动前强制检查工作区无未提交改动、经验库预检文件通过、以及源码/配置/资产/TRAIN 数据 SHA256 一致性：
+### 1. 基础设施预检
 
 ```bash
-<policy_python> scripts/run_generalization_task.py \
-  --task stack_blocks \
-  --tag gen-stack_blocks-v3
+python scripts/run_sequence.py \
+  --config configs/h01.local.json \
+  --output /absolute/runs/H01/preflight-001 \
+  --rounds 1 --smoke-steps 5 \
+  --isaac-python "$ISAAC_PYTHON"
 ```
 
-### 3. 自定义批量运行（`scripts/run_rag_batch.py`）
+预检使用保持姿态指令验证环境加载、相机、控制和结果保存，不调用 GPT，不计入正式任务成绩。
 
-支持 `--cases-file` 或 `--variants` / `--layouts` / `--seed`，并发度 `--parallel {1,2}`（自动检查单卡空闲显存 ≥ 11,000 MiB 且在运行期间校验源码/经验库无漂移）：
+### 2. 单轮自主执行
 
 ```bash
-<policy_python> scripts/run_rag_batch.py \
-  --task stack_bowls \
-  --bank artifacts/generalization-v3-full/stack_bowls \
-  --cases-file experiments/generalization/cases-seed1-50.json \
-  --controller delta --parallel 2 \
-  --model gpt-6-astra --effort xhigh \
-  --max-wall-seconds 5400 \
-  --output runs/stack_bowls-batch
+roboexperience-dojo run \
+  --config configs/h01.local.json \
+  --output /absolute/runs/H01/single-001
 ```
 
-### 4. 只读监控与回合汇总
+单轮入口读取指定经验库并执行一次自主闭环，不自动提交轮间经验。
 
-在另一终端实时跟踪运行中回合（去掉 `--follow` 则输出当前快照）：
+### 3. 多轮评测与经验更新
 
 ```bash
-PYTHONPATH=src <policy_python> -m roborag.interaction_monitor runs/stack_bowls-s1-std-l0 --follow
+python scripts/run_sequence.py \
+  --config configs/h01.local.json \
+  --output /absolute/runs/H01/batch-001 \
+  --rounds 20 \
+  --isaac-python "$ISAAC_PYTHON"
 ```
 
-汇总多个已完成或中断回合的结果与成本统计（缺失评分与未上报用量不会被补零）：
+`--rounds` 默认为 20，允许 1–20。该入口串行执行同一任务，各轮恢复同一冻结初态；任务独立运行时须使用独立输出目录。每轮结果完整保存并确认动作记录有效后，生成 lessons，将有效成功和失败经历加入经验库，再进入下一轮。
+
+| 协议项 | 设置 |
+|---|---|
+| 模型 | `gpt-6-astra`，`high` |
+| 单轮模型预算 | 250 次请求，包含 API 重试 |
+| 单轮控制预算 | 9,000 控制步，即 180 秒仿真时间 |
+| 任务墙钟上限 | 不设置 |
+| 单次 API 请求超时 | 600 秒 |
+| 推理等待期间 | 物理暂停 |
+| 初态 | 每轮新环境，恢复配置指定的同一冻结槽位 |
+| 经验更新 | 每轮有效结果保存后追加，下一轮读取 |
+
+可重试 HTTP／网络异常与正常推理共用单轮调用预算。确定性鉴权错误、执行状态不确定及无效轮次会停止序列并保留证据。离线经验提取和轮后 lessons 的 API 用量独立记录。
+
+### 4. 状态查看与恢复
 
 ```bash
-<policy_python> scripts/summarize_rag_mcp.py runs/ep1 runs/ep2 --output results/summary.json
+python -m json.tool /absolute/runs/H01/batch-001/status.json
+python -m json.tool /absolute/runs/H01/batch-001/results.json
 ```
 
-### 回合输出文件
-
-每个回合目录独立保存完整可审计证据：
-- `run.json`：运行参数、Git commit、提示词/布局/源码/经验库 SHA256。
-- `gpt-plan.json`：Agent 记录的最新任务计划。
-- `mcp-calls.jsonl`：全部 MCP 工具请求与返回记录。
-- `observations/`、`commands.jsonl`、`actions.jsonl`：观测图像、动作段指令与每步跟踪误差日志。
-- `agent-prompt.txt`、`agent-events.jsonl`、`agent-exit.json`：完整提示词、Codex 原生事件流与 token 用量。
-- `simulator.log`、`mcp-server.log`：仿真与 MCP 进程日志。
-- `result.json`（仅在取得完整原生评价后写入）或 `exit.json`（异常/中断时写入）。
-
----
-
-## 离线测试
-
-安装 `.runtime/mcp` 后，可无需仿真器或在线模型直接运行单元测试与 v3 工具契约检查：
+若本轮仿真结果已完整保存，但 lessons 生成或经验更新中断，可恢复该阶段并继续后续轮次：
 
 ```bash
-PYTHONPATH=src:.runtime/mcp <policy_python> -m unittest discover -s tests -v
+python scripts/resume_sequence.py \
+  --output /absolute/runs/H01/batch-001 \
+  --isaac-python "$ISAAC_PYTHON"
 ```
 
-测试覆盖 MCP 工具顺序与 schema 契约（`tests/fixtures/v3-contract.json`）、动作目标编译与限幅校验、经验库/SOP 包读取、Generalization 11 任务提示词与默认库配置、批次调度以及只读监控行为。
+恢复时会检查已保存的结果、经验库和运行配置，防止重复启动同一批次。已完成的轮次不会重新执行；记录不完整或运行配置不兼容时会停止并提示错误。
 
----
+## 输出记录与存储
+
+| 记录 | 内容 |
+|---|---|
+| `protocol.json` | 批次轮数、运行配置和经验更新方式 |
+| `status.json` / `results.json` | 批次进度、逐轮状态、成功标志、控制步数和阶段分 |
+| `run.json` / `binding.json` | 模型、经验库、公开／运行源编号及场景绑定 |
+| `initial-state.json` / `provenance.json` | 初始状态、实际使用的环境与评分组件、控制频率 |
+| `prompt.txt` / `tools.json` | 当前提示词与工具定义 |
+| `mcp-calls.jsonl` / `actions.jsonl` | 工具调用、动作提交与实际执行记录 |
+| `usage.jsonl` | 模型 token 用量、调用延迟和异常；缺失用量保留 `null` |
+| `evidence/` / `scoring/` | 决策证据图、阶段变化和终止证据 |
+| `result.json` / `SEALED.json` | 原生结果及记录保存完成的确认信息 |
+| `reflection/` / `online-update.json` | 轮后 lessons 生成与经验提交状态 |
+
+**视频和重渲染材料默认不生成。** 决策图像每个观测保存一份供 lessons 使用，API 日志不重复保存图片数据，更新后的经验库复用已有图片和记录。场景和控制器资源由各轮共用。
+
+显式设置 `record_replay: true` 后，记录器保存初态、终态、50 Hz 紧凑状态及动态显示事件，用于离线恢复。后续渲染需要保留录制时使用的模型和场景资产。`restored_states()` 通过状态恢复及前向计算读取录制，不重新执行动作；这些材料不等同于逐物理步完整接触记录。
+
+```bash
+roboexperience-dojo verify-recording \
+  --trajectory /absolute/runs/H01/batch-001/round-01/trajectory
+```
 
 ## 仓库结构
 
 ```text
 .
-├── src/roborag/
-│   ├── mcp/                  # MCP 服务与工具定义（evidence/observations/planning/motion/session/schemas）
-│   ├── rag_runner.py         # 单回合三进程编排器（sim + MCP + Codex agent）
-│   ├── rag_sim.py            # RoboDojo / Isaac Sim 无头仿真桥接
-│   ├── rag_tasks.py          # 11 个任务与提示词组装
-│   ├── episode_batch.py      # 有界并发批跑调度、显存门控与源码防漂移
-│   ├── action_targets.py     # TCP 目标段到 14D link6 delta 的确定性编译
-│   ├── rag_execution.py      # delta/tcp 动作校验与底层执行
-│   ├── graph_bank.py         # 示范阶段图构建与发布
-│   ├── graph_retrieval.py    # 本地经验检索与上下文打包
-│   ├── graph_chunks.py       # 示范动作窗口索引与 start/end/close/open 选择
-│   ├── graph_server.py       # BankStore 与本地经验库 Web API
-│   ├── sop_store.py          # 默认经验库解析与归档 SOP 包读取
-│   ├── hexashell_agent.py    # bwrap 隔离的持久化 Codex CLI 启动器
-│   ├── scene_measurements.py # fold_clothes 视觉几何测量适配
-│   ├── rag_accounting.py     # 回合控制步数与成本统计
-│   └── interaction_monitor.py# 独立只读交互监控
-├── scripts/                  # 命令行入口（单跑、批跑、示范下载、建库、预检、汇总与历史验证）
-├── prompts/                  # 各任务说明与 delta/tcp 控制协议提示词
-├── experiments/              # Generalization 50 场景清单、评测协议与 MCP 依赖清单
-├── tests/                    # 离线单元测试与 v3 契约夹具
-├── web/graph-bank/           # 本地经验库浏览前端
-├── results/                  # 离线回放、预检与历史审计记录（JSON）
-└── docs/                     # 历史研究设计与早期验证文档（归档参考）
+├── src/roboexperience_dojo/
+│   ├── benchmark.py             # Benchmark 安装检查、环境与控制接入
+│   ├── stage_runtime.py         # 原生阶段评分生命周期
+│   ├── camera.py                # Isaac RTX 实时视觉同步
+│   ├── dataset.py               # 专家轨迹导入
+│   ├── experience.py            # 经验构建、图生成与检索
+│   ├── recording.py             # 可选紧凑状态录制
+│   ├── legacy/                  # 模型循环、MCP、IK、GR00T、IPC 与轮后学习
+│   ├── vendor/phase_completion/ # 原生阶段评分代码和规则
+│   ├── compatibility.lock.json # 运行依赖配置
+│   └── task-numbering.json      # 任务编号映射
+├── scripts/                     # 多轮执行、恢复及运行资源组装
+├── configs/                     # 任务配置模板
+├── examples/H01/                # 两条完整专家示例与来源记录
+├── tests/                       # 单元测试和接口集成检查
+└── docs/                        # 安装、经验格式及任务接口文档
 ```
 
-> 注：仓库中保留了若干早期原型模块与脚本（如 `scripts/run_episode.py`、`src/roborag/memory.py`、`src/roborag/retrieval.py`、`docs/architecture.md` 等）作为历史归档，不属于当前 `refactor/v3-generalization` 主运行路径。
+项目许可及依赖声明见 [LICENSE](LICENSE) 和 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。场景、专家数据和控制器权重遵循各自来源的许可。

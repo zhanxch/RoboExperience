@@ -1,15 +1,33 @@
 [build-system]
-requires = ["setuptools>=61"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "roborag"
 version = "0.1.0"
-description = "Dual-memory retrieval prototype for robot in-context learning"
+description = "Experience-guided robot control with HumanoidDojo adaptation and evaluation"
 readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE", "THIRD_PARTY_NOTICES.md", "LICENSES/*.txt"]
 requires-python = ">=3.10"
-dependencies = []
+dependencies = ["numpy>=1.24", "Pillow>=9", "scipy>=1.10", "httpx==0.28.1", "mcp==2.3.0", "pydantic==2.14.4"]
+
+[project.optional-dependencies]
+dataset = ["pyarrow>=14"]
+simulation = ["mujoco==3.3.1", "onnxruntime>=1.18"]
+test = ["pytest>=7", "mujoco==3.3.1"]
+
+[project.scripts]
+roboexperience-dojo = "roboexperience_dojo.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
 
+[tool.setuptools.package-data]
+roboexperience_dojo = ["*.json"]
+"roboexperience_dojo.legacy" = ["*.json", "*.txt"]
+"roboexperience_dojo.vendor.phase_completion" = ["*.json", "configs/*.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

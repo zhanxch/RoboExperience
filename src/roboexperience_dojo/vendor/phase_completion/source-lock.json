@@ -1,0 +1,52 @@
+{
+  "version": "phase-completion-v1-20261203",
+  "source_repository": "https://github.com/HumanoidDojo/HumanoidDojo-Benchmark",
+  "source_commit": "4d7db803300a363a7b41a896f8059eabc217635f",
+  "source_manifest": "resources/scene-bundles/full40-render-control.json",
+  "source_manifest_sha256": "92ba7697abc76181d4ea7b3d8b35a7e8cecd476cc969f6cc74aa67a0ee067a22",
+  "modification": "Only sibling imports changed to relative package imports; scoring algorithms and JSON rules unchanged.",
+  "files": [
+    {
+      "path": "g1_task_scoring.py",
+      "source_path": "runtime/scene-bundles/full40-render-control/runtime_assets/tools/g1_task_scoring.py",
+      "source_sha256": "bd0c7bf94fb02b24e886ade87239d0d9553d94ac9cb2e2754daee6f9d47e3569",
+      "installed_sha256": "427125a8f85536ccca9393307e22bc36300ee4c416a4ecead268a6d173c05f4b"
+    },
+    {
+      "path": "g1_phase_completion.py",
+      "source_path": "runtime/scene-bundles/full40-render-control/runtime_assets/tools/g1_phase_completion.py",
+      "source_sha256": "5a58508db874ff646caa2ec1ae97fa9e908eafb6221dacacd602cd5ea20cd114",
+      "installed_sha256": "5a58508db874ff646caa2ec1ae97fa9e908eafb6221dacacd602cd5ea20cd114"
+    },
+    {
+      "path": "g1_scoring_copy.py",
+      "source_path": "runtime/scene-bundles/full40-render-control/runtime_assets/tools/g1_scoring_copy.py",
+      "source_sha256": "e266a4cfce967c8c2c6a90e8e732eb8c11beeba3f18dd96ea6f80f552c078858",
+      "installed_sha256": "e266a4cfce967c8c2c6a90e8e732eb8c11beeba3f18dd96ea6f80f552c078858"
+    },
+    {
+      "path": "g1_equal_quality.py",
+      "source_path": "runtime/scene-bundles/full40-render-control/runtime_assets/tools/g1_equal_quality.py",
+      "source_sha256": "0cc8f361c236f14c190d9c42a13b3bc799bb4cdbc35ec906f4bdfb010386fd34",
+      "installed_sha256": "0cc8f361c236f14c190d9c42a13b3bc799bb4cdbc35ec906f4bdfb010386fd34"
+    },
+    {
+      "path": "configs/g1_task_scoring_rubric_20261201_unified_equal_weights.json",
+      "source_path": "runtime/scene-bundles/xr1-h01-741-v1/runtime/xr1-741/active/runtime_assets/tools/configs/g1_task_scoring_rubric_20261201_unified_equal_weights.json",
+      "source_sha256": "75663c503332795a8f341b0c9b6d155e417487d51aa34a8094dfe81b551def84",
+      "installed_sha256": "75663c503332795a8f341b0c9b6d155e417487d51aa34a8094dfe81b551def84"
+    },
+    {
+      "path": "configs/g1_task_scoring_thresholds_20261201_unified_equal_weights.json",
+      "source_path": "runtime/scene-bundles/xr1-h01-741-v1/runtime/xr1-741/active/runtime_assets/tools/configs/g1_task_scoring_thresholds_20261201_unified_equal_weights.json",
+      "source_sha256": "f2bee6d989a299f14a06000f2cb612c8b8687771e37580d36deb430d80570054",
+      "installed_sha256": "f2bee6d989a299f14a06000f2cb612c8b8687771e37580d36deb430d80570054"
+    },
+    {
+      "path": "configs/g1_task_scoring_regrasp_policy.json",
+      "source_path": "runtime/scene-bundles/xr1-h01-741-v1/runtime/h01-eval/assets/native/robocasa-tools/configs/g1_task_scoring_regrasp_policy.json",
+      "source_sha256": "1217e0e44db1fddc3f8bc3876923de5685aeb94b7164f9e5314e36dae05c83e5",
+      "installed_sha256": "1217e0e44db1fddc3f8bc3876923de5685aeb94b7164f9e5314e36dae05c83e5"
+    }
+  ]
+}
