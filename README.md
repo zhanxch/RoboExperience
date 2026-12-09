@@ -83,11 +83,11 @@
 
 ### 2. 获取代码与安装
 
-本分支在 RoboExperience 仓库中的名称为 `roboexperience-dojo` 分支。将该分支克隆到独立目录：
+本适配发布于 [RoboExperience fork](https://github.com/kangjiaxu639/RoboExperience/tree/roboexperience-dojo) 的 `roboexperience-dojo` 分支。将该分支克隆到独立目录：
 
 ```bash
 git clone --branch roboexperience-dojo --single-branch \
-  https://github.com/zhanxch/RoboExperience.git RoboExperience-HumanoidDojo
+  https://github.com/kangjiaxu639/RoboExperience.git RoboExperience-HumanoidDojo
 cd RoboExperience-HumanoidDojo
 
 python3 -m venv .venv

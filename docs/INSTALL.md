@@ -8,7 +8,7 @@
 
 ```bash
 git clone --branch roboexperience-dojo --single-branch \
-  https://github.com/zhanxch/RoboExperience.git RoboExperience-HumanoidDojo
+  https://github.com/kangjiaxu639/RoboExperience.git RoboExperience-HumanoidDojo
 cd RoboExperience-HumanoidDojo
 
 python3 -m venv .venv
