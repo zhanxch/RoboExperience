@@ -1,0 +1,111 @@
+{
+  "kinematics_tool.py": {
+    "source": "artifacts/benchmark-scoring-v2-parallel-v2/robot/kinematics_tool.py",
+    "source_sha256": "811b499703495356514b1b369dc2ddae5e80c3dbecefdb09acf6130af3f0631f",
+    "adapted_sha256": "fda38a0dd31bd93f7634b31fe7db12f87cf657253feb572b0277e32c6e0931a4"
+  },
+  "nominal_ik.py": {
+    "source": "artifacts/benchmark-scoring-v2-parallel-v2/robot_scripts/nominal_ik.py",
+    "source_sha256": "c58ae6e05799047a1ffe508ac1182ec9fa0e8a1ca943940e65ec59a0442c2177",
+    "adapted_sha256": "ce406181e358698666cf85c4fcbb4e3b5baedd16ab80a6700a0e3deb427a63d8"
+  },
+  "robot.json": {
+    "source": "artifacts/benchmark-scoring-v2-parallel-v2/robot/robot.json",
+    "source_sha256": "dae120b18d2d59d3b1d37177539cadbf8d1395ef0fa44608ef63d91ed1c9bd9d",
+    "adapted_sha256": "dae120b18d2d59d3b1d37177539cadbf8d1395ef0fa44608ef63d91ed1c9bd9d"
+  },
+  "interpolation.py": {
+    "source": "external-source/vendor/groot_wbc/decoupled_wbc/control/policy/interpolation_policy.py",
+    "source_sha256": "45d98a499d95073598e182826c276a28ad9825064949bd03205040f749808b04",
+    "adapted_sha256": "550870cc6502c2587a250f02430d784b6d683f50f191966b2e7f7ee59351a7a0"
+  },
+  "decoupled.py": {
+    "source": "artifacts/benchmark-scoring-v2-parallel-v2/native/simple_local/decoupled_groot.py",
+    "source_sha256": "9c2246ef777e06ba0dbe686b497cb8733437570242003d9e777e430649a9002c",
+    "adapted_sha256": "8ef65c261e82ef62e01f0de76fc24ee92846476cc98a0c5c19d5cb55f52a54e9"
+  },
+  "staged_groot.py": {
+    "source": "external-source/vendor/g1_runtime/openrsi/integrations/benchmarks/g1_groot.py",
+    "source_sha256": "55ccaf9f7b4017415db5c5cc6f2a0305bda4a621cdb1dda3b7696bddbea7bc86",
+    "adapted_sha256": "55ccaf9f7b4017415db5c5cc6f2a0305bda4a621cdb1dda3b7696bddbea7bc86"
+  },
+  "kinematics.py": {
+    "source": "runtime_versions/continuation-storage-v2/src/roborag/h02/kinematics.py",
+    "source_sha256": "efb7e45cf1420e995356ef33f74858601cbbac5a25dd10d4a49960bbd60f045f",
+    "adapted_sha256": "efb7e45cf1420e995356ef33f74858601cbbac5a25dd10d4a49960bbd60f045f"
+  },
+  "tactile.py": {
+    "source": "runtime_versions/continuation-storage-v2/src/roborag/h02/tactile.py",
+    "source_sha256": "50f6e562d23ae5c64c3b065cfdb4954f29a71acaf6ff2ff4995eddcdf34ffc31",
+    "adapted_sha256": "50f6e562d23ae5c64c3b065cfdb4954f29a71acaf6ff2ff4995eddcdf34ffc31"
+  },
+  "rgbd.py": {
+    "source": "runtime_versions/continuation-storage-v2/src/roborag/h02/rgbd.py",
+    "source_sha256": "5b6dbb7b37ae85d3230e4c9c94afee54ae88bff7a3d42bf98a095b88e45b0825",
+    "adapted_sha256": "5b6dbb7b37ae85d3230e4c9c94afee54ae88bff7a3d42bf98a095b88e45b0825"
+  },
+  "control.py": {
+    "source": "runtime_versions/continuation-storage-v2/src/roborag/h02/control.py",
+    "source_sha256": "a7afde73024da571d537f7160160c19f758ddd5a950fcc35ff228255dcbeebd6",
+    "adapted_sha256": "a7afde73024da571d537f7160160c19f758ddd5a950fcc35ff228255dcbeebd6"
+  },
+  "api_recovery.py": {
+    "source": "runtime_versions/continuation-storage-v2/src/roborag/benchmark_eval/api_recovery.py",
+    "source_sha256": "69a4636cf99d5a1c02893e11b4263d8e73dcc10505967718a6f4e1ffa33d4c88",
+    "adapted_sha256": "69a4636cf99d5a1c02893e11b4263d8e73dcc10505967718a6f4e1ffa33d4c88"
+  },
+  "task_advice.py": {
+    "source": "runtime_versions/continuation-storage-v2/src/roborag/benchmark_eval/task_advice.py",
+    "source_sha256": "8ae1c9bed11497d677cd5590a3e2a1b4cdb8b1be2d30dbc503c7a6a92bac2f45",
+    "adapted_sha256": "8ae1c9bed11497d677cd5590a3e2a1b4cdb8b1be2d30dbc503c7a6a92bac2f45"
+  },
+  "prompt.txt": {
+    "source": "runtime_versions/continuation-storage-v2/src/roborag/benchmark_eval/prompt.txt",
+    "source_sha256": "46b668ea0135ae3b71ddd9c3a2338fe1bd0e41133b2e6808b52e1f70779b976b",
+    "adapted_sha256": "46b668ea0135ae3b71ddd9c3a2338fe1bd0e41133b2e6808b52e1f70779b976b"
+  },
+  "context.py": {
+    "source": "runtime_versions/continuation-storage-v2/src/roborag/h02/runner.py",
+    "source_sha256": "93d5c743b87a2eb16c6e4fae6eee54c3b357fde55cfda1112eaf3a9aef8239ab",
+    "adapted_sha256": "035d2b55fdc69280283ac42ba0f8b1156eaec07a61a7d150e35cc5c77bc667ea"
+  },
+  "schemas.py": {
+    "source": "runtime_versions/continuation-storage-v2/src/roborag/mcp/schemas.py",
+    "source_sha256": "bd78937b6ed951b71214b4ad034b4601a45f7e72d7397ccb5ee3001bb3137b9c",
+    "adapted_sha256": "bd78937b6ed951b71214b4ad034b4601a45f7e72d7397ccb5ee3001bb3137b9c"
+  },
+  "planning.py": {
+    "source": "runtime_versions/continuation-storage-v2/src/roborag/mcp/planning.py",
+    "source_sha256": "053a98c84bcaa41a02fa2009889db1665048bb5149fce02ca05998ffcd45a095",
+    "adapted_sha256": "5b5fc52bd83d52a071a2ab447c34e22fc2906a0791fd4c2d762a955cc9e7bb54"
+  },
+  "tools.py": {
+    "source": "runtime_versions/continuation-storage-v2/src/roborag/benchmark_eval/tools.py",
+    "source_sha256": "b7eb5aa786340d5856e4916011fcb8076910efc458a12654acb6715cac5244ab",
+    "adapted_sha256": "0a544b98c73cb47cb57de609f4a7971ee98642b96ed824323631b8fc04792411",
+    "adaptation_note": "GR00T-only: removed conditional SONIC leg-reference tool and forwarding."
+  },
+  "expert_stages_prompts.py": {
+    "source": "runtime_versions/continuation-storage-v2/src/roborag/benchmark_eval/expert_stages.py",
+    "source_sha256": "fe3fd541a67ab5da045c1cd58c725123db65ecb903892ac66455932d34ae2745",
+    "adapted_sha256": "7400a2f6ff2c79ab14a7d6c26256a5e02fad1b3dfccebb3e60d74d2371e1366b"
+  },
+  "lessons_prompts.py": {
+    "source": "runtime_versions/continuation-storage-v2/src/roborag/benchmark_eval/lessons.py",
+    "source_sha256": "112fa4edb7faf55c47bc83cf88f4ff5a1c716de76fa7ec64bf6ebdd6f3639991",
+    "adapted_sha256": "19a88a1a7cbb1aa34aaf93946a4a67593575cd3f2831407c3e2b857f2fb76837"
+  },
+  "model_loop.py": {
+    "source": "runtime_versions/continuation-storage-v2/src/roborag/benchmark_eval/model_loop.py",
+    "source_sha256": "ce6f111193aa1f0b587ad40ae94cc1a09a7bd1283f278b0de8c69f74f11610ea",
+    "adapted_sha256": "994f441890d1cc55f1f742013a7107d68226907d81f8fcf50da85943ca678138"
+  },
+  "portability_notes": {
+    "native_boundary": "Local private Unix IPC replaces machine-specific HTTP provider/bootstrap wiring; same observation/tool/control semantics.",
+    "secrets": "Explicit environment variables only",
+    "assets": "Pinned new Git/HF assets, as requested",
+    "scoring": "Phase completion profile, as requested",
+    "retention": "No replay/video by default; decision images shared with immutable bank revisions",
+    "render_appearance_exception": "HF supplied bottle materials retained; user deferred appearance correction"
+  }
+}

@@ -1,0 +1,1850 @@
+{
+  "benchmark_repository": "https://github.com/HumanoidDojo/HumanoidDojo-Benchmark",
+  "benchmark_commit": "4d7db803300a363a7b41a896f8059eabc217635f",
+  "roboexperience_repository": "https://github.com/zhanxch/RoboExperience",
+  "roboexperience_commit": "6a5350950d07928571aa4be8f3e9fb0241ab2cd6",
+  "profile": "full40_runtime_native_phase_completion",
+  "files": [
+    {
+      "path": "python/full40.py",
+      "sha256": "405bba31b65cd5835e48b38a6430dab1d214c632cfee7a9c4e078d9a9d730a98"
+    },
+    {
+      "path": "runtime_assets/humanoidbench/humanoidbench/__init__.py",
+      "sha256": "e33a4c674ffef892a058c3b9ec8d01166491bbb3c8caa3e63e51564e49274ff9"
+    },
+    {
+      "path": "runtime_assets/humanoidbench/humanoidbench/__main__.py",
+      "sha256": "79ee6f134c5c5193377cf9b189cbdcc3e2095e49ba9cec310114441c15a917c4"
+    },
+    {
+      "path": "runtime_assets/humanoidbench/humanoidbench/benchmark_extensions.py",
+      "sha256": "b2b26762c9d519449b41ad327c368dee716a6e050678e1fa847dc0b02af13fce"
+    },
+    {
+      "path": "runtime_assets/humanoidbench/humanoidbench/cli.py",
+      "sha256": "3e6f6e945366daa307e7fd44db3096400133c3223375247cbd535870c471cb0d"
+    },
+    {
+      "path": "runtime_assets/humanoidbench/humanoidbench/controllers/__init__.py",
+      "sha256": "82637d1bc7585b1ae6baf2ce819566e77729e79f530bd345a527a689e75b6d6d"
+    },
+    {
+      "path": "runtime_assets/humanoidbench/humanoidbench/controllers/groot_wbc.py",
+      "sha256": "d3e0a5821650120d9403d038b5d50a749dd0ed5640adba48a5a2f0921db6d16d"
+    },
+    {
+      "path": "runtime_assets/humanoidbench/humanoidbench/deformable.py",
+      "sha256": "b9c80eaa2efde3b08d675c728f05e272e4286231af66f64e6c398965357ce7ed"
+    },
+    {
+      "path": "runtime_assets/humanoidbench/humanoidbench/dual_engine.py",
+      "sha256": "4a15a26d1467ad6260ab89fff4354abff76cbaa5112b581e79a140c66de07046"
+    },
+    {
+      "path": "runtime_assets/humanoidbench/humanoidbench/env.py",
+      "sha256": "e86371fcb20b4f2d389454638726e41ff7f566649412c49a88467aa4c89c9cc2"
+    },
+    {
+      "path": "runtime_assets/humanoidbench/humanoidbench/execution/__init__.py",
+      "sha256": "85e196ae197309de788303e1a9d8f0947dcd30221dd6517e6649b13bcea31f29"
+    },
+    {
+      "path": "runtime_assets/humanoidbench/humanoidbench/execution/camera.py",
+      "sha256": "1d93294031f3c0b1cf1280b58f1c33145695b9553388fc24bfcb973e257c5566"
+    },
+    {
+      "path": "runtime_assets/humanoidbench/humanoidbench/execution/controller.py",
+      "sha256": "f1d47e8046a001a841151c955c85db6509bae1de46b6acbdbaba50b5439dc362"
+    },
+    {
+      "path": "runtime_assets/humanoidbench/humanoidbench/execution/evaluator.py",
+      "sha256": "0aab2f40186c63ceb878de0bdd30c30205092fc882ecc813e7b8a2582f478ba2"
+    },
+    {
+      "path": "runtime_assets/humanoidbench/humanoidbench/execution/geometry.py",
+      "sha256": "c829921d23952b41ab8a75c899ed7b6614167f6b87a8fd41b851def980d3efc8"
+    },
+    {
+      "path": "runtime_assets/humanoidbench/humanoidbench/execution/i10_pallet.py",
+      "sha256": "fb171701d1bf38a991dfc7551a2d7bb1a2e63928bbd442b940a85c6a177836f9"
+    },
+    {
+      "path": "runtime_assets/humanoidbench/humanoidbench/execution/plans.py",
+      "sha256": "3e64c4e610a1014b8c814f3923ca27cb049bf941eb5d65ed3ff3f9c8c4ed5cb8"
+    },
+    {
+      "path": "runtime_assets/humanoidbench/humanoidbench/execution/r10_cart.py",
+      "sha256": "1a06802bbb24c88cb5230b7cb766578011177cc8af8b9176ba78024b00d2793b"
+    },
+    {
+      "path": "runtime_assets/humanoidbench/humanoidbench/ground_support.py",
+      "sha256": "89f7ce269bcbdb7c39b207ef90a2fe0309ac729d8eb0f82914e588456088275d"
+    },
+    {
+      "path": "runtime_assets/humanoidbench/humanoidbench/hud.py",
+      "sha256": "83678df3ef347e98b3bfe31ab75f3155ab115ad821eda449dc64a62a4183a656"
+    },
+    {
+      "path": "runtime_assets/humanoidbench/humanoidbench/interaction.py",
+      "sha256": "1b290f9dba98b704f0f372579a868059c53586cf17ccd52c49f7babd25ddaace"
+    },
+    {
+      "path": "runtime_assets/humanoidbench/humanoidbench/layout.py",
+      "sha256": "e03854dae08114a8f661c116d199fe8e5dd4debb1e707080a37c0ae67234d3cb"
+    },
+    {
+      "path": "runtime_assets/humanoidbench/humanoidbench/layout_preview.py",
+      "sha256": "9062aef2f3e002d50a16087abf99a900bbc5b22baa0ab5fe878c5c513312f4d8"
+    },
+    {
+      "path": "runtime_assets/humanoidbench/humanoidbench/live_reload.py",
+      "sha256": "647e08c618fd613ef21ea6ea8ec60dfa58237d9e5842551b5fc1c972394e049b"
+    },
+    {
+      "path": "runtime_assets/humanoidbench/humanoidbench/magnetic_board.py",
+      "sha256": "977011602769943bd00e4fac514e0cbc3748d96b2e36abf51bfd022ebda81dfc"
+    },
+    {
+      "path": "runtime_assets/humanoidbench/humanoidbench/mouse_view.py",
+      "sha256": "f9965fb92238f327a95dca72452c39dd0f10c87ea4c6517be0d6040918bbc27f"
+    },
+    {
+      "path": "runtime_assets/humanoidbench/humanoidbench/plush_volume.py",
+      "sha256": "b84ffda8acf97e0198a3d5e1fc03f1aff74a1c4bfd24547172c48ec4785f3e9a"
+    },
+    {
+      "path": "runtime_assets/humanoidbench/humanoidbench/r10_cart.py",
+      "sha256": "6fa2d8ae52e09580ab732d58a2343e4b511780bcc22c73a2ad630a50b7b2b14c"
+    },
+    {
+      "path": "runtime_assets/humanoidbench/humanoidbench/tasks.py",
+      "sha256": "40c91f2792213dfaa04a2ad96c4ee715c18d5c384e881c4aafcbac7961d26b0e"
+    },
+    {
+      "path": "runtime_assets/humanoidbench/humanoidbench/validation.py",
+      "sha256": "6398c12dd379f0a3fdcd03cdd09975b1843cecdb7343d405534f696b1da31d91"
+    },
+    {
+      "path": "runtime_assets/humanoidbench/humanoidbench/whiteboard.py",
+      "sha256": "3f701d6f73f6bce0106a403c452d0e605d74f9ceac05ef0af5501ab918077c82"
+    },
+    {
+      "path": "runtime_assets/tools/analyze_g1_pose_trace.py",
+      "sha256": "b9aa2c8e90335bb8b56f62901a64e40cbd5ed9a7fc113752a101ce4ea62628cc"
+    },
+    {
+      "path": "runtime_assets/tools/appearance_randomization.py",
+      "sha256": "70aa00a2a02f023be92de2134d0b930962c5fc2cbc1fa99670c33f9105966c4c"
+    },
+    {
+      "path": "runtime_assets/tools/audit_H01_beverage_contacts.py",
+      "sha256": "64a4d1affb4855d68073bb1ae10ecee335a0f28d3c47c64bdc26413a03a01d45"
+    },
+    {
+      "path": "runtime_assets/tools/build_g1_appearance_assets.py",
+      "sha256": "53b4703f8a85d24c58f946c5a79b50a92bf7d8bfe477396cb83d8cdb90cd8079"
+    },
+    {
+      "path": "runtime_assets/tools/build_g1_benchfer.py",
+      "sha256": "2498d967ee12de9239797604d3b138024260b6b537e5fe2a3cf76cc26a5566f8"
+    },
+    {
+      "path": "runtime_assets/tools/build_g1_dex3_assets.py",
+      "sha256": "950d26f83c95cc41156f750369af252066e3e2df518ba7d0dc5487f5e529f2d5"
+    },
+    {
+      "path": "runtime_assets/tools/build_photo_conference_assets.py",
+      "sha256": "7da542da2b2118c2066ddc8c8bcac73ea8e213b618274770acf74953ef57dd0d"
+    },
+    {
+      "path": "runtime_assets/tools/capture_reset_appearance.py",
+      "sha256": "6f650c244f4e7e6e1dd6b32a44e73d1a23136402d2afc563e58be24fc360702d"
+    },
+    {
+      "path": "runtime_assets/tools/check_dex3_mutual_touch.py",
+      "sha256": "ae4934bf7e9fca3a54c24e8097c611bc31bee49227fd13c247c60bf0c069b4fc"
+    },
+    {
+      "path": "runtime_assets/tools/check_dex3_tactile_coverage.py",
+      "sha256": "cd05813410e8a956763bfc87cbb5e8091f048f4ac60a75ef81008aa1af0f7c92"
+    },
+    {
+      "path": "runtime_assets/tools/check_dex3_taxels.py",
+      "sha256": "44fd2bcaa6f4c4b9b5e2590a14faa17ce9ae99791c13a4295a9179ee5f53b902"
+    },
+    {
+      "path": "runtime_assets/tools/check_g1_a05_benchmark.py",
+      "sha256": "a2c7209c711544a020246529cda08d537af573268a1504b62feb273e27a72e99"
+    },
+    {
+      "path": "runtime_assets/tools/check_g1_a05_capture.py",
+      "sha256": "961ceac6316c1db77737827c483076daebab9ec805fe5942a4f0b4bc200a2831"
+    },
+    {
+      "path": "runtime_assets/tools/check_g1_a05_gui.py",
+      "sha256": "14f58686db417ce306d2437690ffc723b08d2c3dd23c870b9654d8866e85d6cc"
+    },
+    {
+      "path": "runtime_assets/tools/check_g1_a05_integration.py",
+      "sha256": "098872d31e64e4add135a61948c0af53a2af1da482230d6351173cc8448c3cb6"
+    },
+    {
+      "path": "runtime_assets/tools/check_g1_a05_performance.py",
+      "sha256": "77c070fd2b9d9742f5ba00c0ce65742467b9f609f2ed96d5170a7403e6df796c"
+    },
+    {
+      "path": "runtime_assets/tools/check_g1_benchmark_capture_end.py",
+      "sha256": "763df428af3923eedf9373459e99f9075159f7f56a6bbba69ece1c13e41b411e"
+    },
+    {
+      "path": "runtime_assets/tools/check_g1_bottle_spawn.py",
+      "sha256": "229952ab01da75a0231d6402d7619a4727d613c1479e479ef93dde3507beca20"
+    },
+    {
+      "path": "runtime_assets/tools/check_g1_camera_client.py",
+      "sha256": "a1f69a34dbc20f7d764e3df42ae77171ee75a432004a224df1ac0dc1edd50a80"
+    },
+    {
+      "path": "runtime_assets/tools/check_g1_camera_contact_scope.py",
+      "sha256": "417e5724911e28b2419ba8516320a25250703b8e3abdb57e5f88d642cfa0ccf0"
+    },
+    {
+      "path": "runtime_assets/tools/check_g1_camera_preview.py",
+      "sha256": "6d4f871f93cec63e34ec9f20b95caf933d30c77f3fd1f1feb6b025a074a1ed6a"
+    },
+    {
+      "path": "runtime_assets/tools/check_g1_cameras.py",
+      "sha256": "d5863ab72d09ed7991ff19fabc199544dae36952b24f3b9dc1409aaeb4d5de57"
+    },
+    {
+      "path": "runtime_assets/tools/check_g1_capture_pause.py",
+      "sha256": "1eb4e8be5fdd9ad5f2c699f1860eeeff388fe5497b3dadb17ed286abaac208cf"
+    },
+    {
+      "path": "runtime_assets/tools/check_g1_capture_quality.py",
+      "sha256": "9e2ca9ab1df43cba523b282e0e13ed394619d6a4be32148fc5d7bc8ede034784"
+    },
+    {
+      "path": "runtime_assets/tools/check_g1_capture_schedule.py",
+      "sha256": "8543b631b2f06c02b3e48ba98be20b6c9c86b38384f1193e443b20fd5c69abc8"
+    },
+    {
+      "path": "runtime_assets/tools/check_g1_capture_stream.py",
+      "sha256": "8ae9b212d7ec8db1478354d906ee4f35085ee03a50b1bca19ae528603c874b98"
+    },
+    {
+      "path": "runtime_assets/tools/check_g1_checkpoint_benchmark.py",
+      "sha256": "d10990a21a04c6ae4b40da256685cb03638a2d83f151c6e065f8cd540a3e64ad"
+    },
+    {
+      "path": "runtime_assets/tools/check_g1_closeup_schedule.py",
+      "sha256": "bcb06c5c099acb755ddcccedee462d4c161c33b3802dd72c305290d9d759be52"
+    },
+    {
+      "path": "runtime_assets/tools/check_g1_closeup_view.py",
+      "sha256": "5ab68b76ced0878a067f3f141cdb2536e20226b63d7d0fc079a4bb8adb110a47"
+    },
+    {
+      "path": "runtime_assets/tools/check_g1_collection_status.py",
+      "sha256": "907c9bbdcdab039e7bbb76748349c1e61d4415dafc0a1e90bb773f87538e7494"
+    },
+    {
+      "path": "runtime_assets/tools/check_g1_contact_scope.py",
+      "sha256": "23ce3e28aaf68070a95009ef19a6ea228c8dab44077294a8202a92f1fc5720b8"
+    },
+    {
+      "path": "runtime_assets/tools/check_g1_contact_visibility.py",
+      "sha256": "f68d1b8d5eb71005e20e8cb8b9fb892d7f8433e25407068f21341eb3b35d5530"
+    },
+    {
+      "path": "runtime_assets/tools/check_g1_control_step_limit.py",
+      "sha256": "637737f61fe8436360333d8d6716fc4bf0724d7d1b0ba32249cbbcc83f0e7e03"
+    },
+    {
+      "path": "runtime_assets/tools/check_g1_d405_mounts.py",
+      "sha256": "7308e03503ff8dcc434325467aa5d4481f1bc3a2691fbcbd38424d415f6dd29f"
+    },
+    {
+      "path": "runtime_assets/tools/check_g1_dataset_alignment.py",
+      "sha256": "8ecfb33d9fb59735cf47566ddf58415a129b91694155ab0be019afad302c2d3f"
+    },
+    {
+      "path": "runtime_assets/tools/check_g1_dataset_efficiency.py",
+      "sha256": "7dfea908ecf980d5782c050e307ffa4582ea476c24b18464fb910789542f07fb"
+    },
+    {
+      "path": "runtime_assets/tools/check_g1_dataset_reference.py",
+      "sha256": "a074555f73c573776951ecc249ac34c947585743505f119c21303d9c7da48ef7"
+    },
+    {
+      "path": "runtime_assets/tools/check_g1_dataset_sessions.py",
+      "sha256": "0836b7c1bd148cf1af29af485461e979d7c4c1c3a828425991d6129326012fd7"
+    },
+    {
+      "path": "runtime_assets/tools/check_g1_dataset_subset_metadata.py",
+      "sha256": "9a379a42d9ccecb920eb171e3ecf2c1555161926955b079b9fd6c73da0439bcd"
+    },
+    {
+      "path": "runtime_assets/tools/check_g1_dataset_token_sender.py",
+      "sha256": "4e7437e7ec6cc70f36e38d240e405fa0da427211d7f63a98a78aa47b0b6dbdce"
+    },
+    {
+      "path": "runtime_assets/tools/check_g1_deferred_autorender.py",
+      "sha256": "3e189ff6c459fba08d8d8678e99bc6a257ca62dc9de61039a751eb966b6450e1"
+    },
+    {
+      "path": "runtime_assets/tools/check_g1_deferred_dataset.py",
+      "sha256": "f0cfad9ac56672c223670ab4eba13649a997311cf5862ed8e032b3408d6e31e5"
+    },
+    {
+      "path": "runtime_assets/tools/check_g1_deferred_episode.py",
+      "sha256": "57e1b05123ee62b865703bb8241d2e3cf1ddebe4e46da9098c5528c18bbc587d"
+    },
+    {
+      "path": "runtime_assets/tools/check_g1_equal_quality.py",
+      "sha256": "d1159f738a2a53620c6070d024a177f5ee1162e1ce5a89a2cc9bf8aef65e493c"
+    },
+    {
+      "path": "runtime_assets/tools/check_g1_factory_part_candidates.py",
+      "sha256": "da2c899df3e7904029f53a289cd9cfe41925a6f7154e8cd5de8bc0bff3b365fb"
+    },
+    {
+      "path": "runtime_assets/tools/check_g1_factory_source_clearance.py",
+      "sha256": "df61c5ee7f4625b1fa28a90296a82cd78d9f63acc5437e8bb04e1411d96f7a7d"
+    },
+    {
+      "path": "runtime_assets/tools/check_g1_h03_placement_repickup_waiver.py",
+      "sha256": "542716b95ea8ac1aa4ccf4d5c1c0e82010deba9af967f4d933923b8c10f3bdf5"
+    },
+    {
+      "path": "runtime_assets/tools/check_g1_h07_terminal_freeze.py",
+      "sha256": "7ae049aad746bc643b6ae8b467e8150f1d0e8a8578afefc180d50c60ce8dffa5"
+    },
+    {
+      "path": "runtime_assets/tools/check_g1_h07_washer_collision.py",
+      "sha256": "62854c2065ec3d0f72533788e18f93b9fcee96ac89ffd6148a52f8bebd134f0a"
+    },
+    {
+      "path": "runtime_assets/tools/check_g1_h10_head_camera.py",
+      "sha256": "07e55ecc976b3e7ced1608e87a21b1001496e8a8bbf5c8c2ec63c2dc4745d1ba"
+    },
+    {
+      "path": "runtime_assets/tools/check_g1_humanoidbench.py",
+      "sha256": "d08419fc9ad4f843458fce60930695a9918112d95f55c5648778a624af1baaeb"
+    },
+    {
+      "path": "runtime_assets/tools/check_g1_humanoidbench_camera_mounts.py",
+      "sha256": "455d73136e22325b730317e47095d6d2f3c6957e141e4ba3013be04ec3d5437a"
+    },
+    {
+      "path": "runtime_assets/tools/check_g1_humanoidbench_control_cadence.py",
+      "sha256": "d42b7403c12c23100782c67813bcfbe802c2ef94811cdb1c413887e29c4974e7"
+    },
+    {
+      "path": "runtime_assets/tools/check_g1_humanoidbench_cup_diameter.py",
+      "sha256": "9201c961de00a84a79399f2cf3457475c3f0e00837fa89c9a914f3475f4fd2b5"
+    },
+    {
+      "path": "runtime_assets/tools/check_g1_humanoidbench_dex3.py",
+      "sha256": "1249d8a7dc653e37ad065c24f9b03d8dfbda2166a256b650393933ded540401e"
+    },
+    {
+      "path": "runtime_assets/tools/check_g1_humanoidbench_display.py",
+      "sha256": "84eb38183936c31eae821da284492680ae7b11c6e649412719a08b776f10ef86"
+    },
+    {
+      "path": "runtime_assets/tools/check_g1_humanoidbench_factory_cart.py",
+      "sha256": "1136ec8e91de171706696396b31364679f78018c2844461d3ae2bda5bdc7cea8"
+    },
+    {
+      "path": "runtime_assets/tools/check_g1_humanoidbench_factory_realtime.py",
+      "sha256": "ee0c02b35ddf129dff4637502de6a00733459776e277a4e2129f7e80028c8d34"
+    },
+    {
+      "path": "runtime_assets/tools/check_g1_humanoidbench_frontend.py",
+      "sha256": "3aa9371dd6141914c8ba4adc71d36023e325cf3bcceb4ff714cc43216d81cba3"
+    },
+    {
+      "path": "runtime_assets/tools/check_g1_humanoidbench_policy_latency.py",
+      "sha256": "362f605d43e2c198be73332a41a6b43544235565c6136818a2e9107806ba59af"
+    },
+    {
+      "path": "runtime_assets/tools/check_g1_i09_push_freeze.py",
+      "sha256": "0e9a84a5a49ab88da82c03ad9500f2c7f2607b45abc1703d8757108b44312c0e"
+    },
+    {
+      "path": "runtime_assets/tools/check_g1_i10_edge_placement.py",
+      "sha256": "50e80b9b29f6c7429f291b08715814a1e1f616dc76fdbbdde6c16ce6afe78354"
+    },
+    {
+      "path": "runtime_assets/tools/check_g1_i10_terminal_freeze.py",
+      "sha256": "dc9d0211387d10b4d3140f9d82b710862a9a76bab61a6fb429512b11d9954359"
+    },
+    {
+      "path": "runtime_assets/tools/check_g1_isaac_camera_latency.py",
+      "sha256": "d2302b8efbb2a9aa4abf5531482b5388a32ed7c9cabd698fa2ca9e2755d5355c"
+    },
+    {
+      "path": "runtime_assets/tools/check_g1_left_parts_mapping.py",
+      "sha256": "76bd33c260bb499c853f2c05deeb98bd4057da48de85fb565e7fcb5bff987a3d"
+    },
+    {
+      "path": "runtime_assets/tools/check_g1_magnetic_board.py",
+      "sha256": "3277427c8da6fca71b0c353e143b4aeb3b8e0a21b138597d811ce21546ff1890"
+    },
+    {
+      "path": "runtime_assets/tools/check_g1_menu_toggle.py",
+      "sha256": "e7a27d3aa4f7aa0e67aa73a639c801999f38c9cd3876a6688f6fed65681b00e7"
+    },
+    {
+      "path": "runtime_assets/tools/check_g1_motion_quality.py",
+      "sha256": "195b48136305802f88b3f7934532eb4d35a76859a84e3bdcbd262c8aeefd8627"
+    },
+    {
+      "path": "runtime_assets/tools/check_g1_o04_terminal_freeze.py",
+      "sha256": "0f013cf9802212f588b598b99ab569de748b27d434fe1d00d8097b0812c0b3c0"
+    },
+    {
+      "path": "runtime_assets/tools/check_g1_o05_meeting_table.py",
+      "sha256": "e78812c05356eaeaf7e3ec8d78653a6044aeda0186ef1cbbea037d4e054128c8"
+    },
+    {
+      "path": "runtime_assets/tools/check_g1_o06_push_freeze.py",
+      "sha256": "59e2b46c2548ca89fa50a997dcd58bb8813d5cb833946b05286b008b6b1f74e2"
+    },
+    {
+      "path": "runtime_assets/tools/check_g1_o07_single_hand.py",
+      "sha256": "350a34481f61c5e18a5c01b42c2af4a4b942006edec755375e6eb82aad0cc2aa"
+    },
+    {
+      "path": "runtime_assets/tools/check_g1_o08_place_freeze.py",
+      "sha256": "521696354e62103bc8436755f83938a8878f8c1fb795e3a8a5155fafb854d01f"
+    },
+    {
+      "path": "runtime_assets/tools/check_g1_o10_eraser_friction.py",
+      "sha256": "3880639e4df21443b713d1c413a94b65e07e67fd431f8aae99004c3b96432835"
+    },
+    {
+      "path": "runtime_assets/tools/check_g1_o11_drawer.py",
+      "sha256": "2252aaa4fff879b4b72b763ff8dbaefa1ac97ba6671cc763f659dc78af5d63b0"
+    },
+    {
+      "path": "runtime_assets/tools/check_g1_pico_pitch.py",
+      "sha256": "de7d187e012a40de4da675cd10ca306e9e591fb133a682584d75d555fc275962"
+    },
+    {
+      "path": "runtime_assets/tools/check_g1_pico_sdk_clients.py",
+      "sha256": "517e8b66125edfa221cd2cac6811f439bcdafa86004ec14418ca3f8b85be0b97"
+    },
+    {
+      "path": "runtime_assets/tools/check_g1_pico_tracking_guard.py",
+      "sha256": "3e676e81062a948c235356cbd1f6b1212eb823e31f7c846182b3c1571e2449dd"
+    },
+    {
+      "path": "runtime_assets/tools/check_g1_policy_api.py",
+      "sha256": "0bcfdc88f7022576ea233a528c97157f9ad9027caa98f862157984802e270cb6"
+    },
+    {
+      "path": "runtime_assets/tools/check_g1_policy_rtc.py",
+      "sha256": "a46187f7522dd62bbe30641cc2c8a3f0182760f6140501d3a24f0b6741c520bc"
+    },
+    {
+      "path": "runtime_assets/tools/check_g1_pose_alignment.py",
+      "sha256": "9af234dcae34fd96d344ee37c83c677d2c8c8f7fe1fc7b10de54ac018d50b616"
+    },
+    {
+      "path": "runtime_assets/tools/check_g1_pose_pause.py",
+      "sha256": "dc6bc8ac5d3791459a01f22ddebd07c92f3349279ce0828f6fd81bd919171f2d"
+    },
+    {
+      "path": "runtime_assets/tools/check_g1_pose_pause_live.py",
+      "sha256": "0a2e3575e593173909bdd8e516347d4dbffad095521bd75802a0d55de6412f1d"
+    },
+    {
+      "path": "runtime_assets/tools/check_g1_pose_trace.py",
+      "sha256": "3dba5ae880cc3cbf08c2787af13952009ba4f36583af1730d1c79d0712a27e35"
+    },
+    {
+      "path": "runtime_assets/tools/check_g1_preview_render_performance.py",
+      "sha256": "6bf3be439b4cad3e064b86a637399fa9d984d29b2cf78feca4ffb96c767813eb"
+    },
+    {
+      "path": "runtime_assets/tools/check_g1_r01_terminal_freeze.py",
+      "sha256": "dd8eea8c6f6e534f1c2ed8087db234f9c547d185756fcaaea5b244a24889fa08"
+    },
+    {
+      "path": "runtime_assets/tools/check_g1_r02_terminal_freeze.py",
+      "sha256": "5cc5f8773790e3186c1ee6346e5d3a853e2d540f41e18041da7760bb459d935d"
+    },
+    {
+      "path": "runtime_assets/tools/check_g1_r05_empty_tier.py",
+      "sha256": "0785440f7e12e9331860e83c19954c19fb0ea1e7b6470aa5ccc61e388c6be2ce"
+    },
+    {
+      "path": "runtime_assets/tools/check_g1_r06_any_box.py",
+      "sha256": "fa48698a465087b489f90607974a1f8b8c6fe67203874761588ba126297cccf3"
+    },
+    {
+      "path": "runtime_assets/tools/check_g1_r06_edge_placement.py",
+      "sha256": "6e808044e3a3bf87d176138aeec732dc4d46282d8bc5cf8c43ce18f53aafd325"
+    },
+    {
+      "path": "runtime_assets/tools/check_g1_r06_open_basket.py",
+      "sha256": "31f9b61ebe48d164359dfc73269fc88577a7c57143d0618fc86ce425180ab9c1"
+    },
+    {
+      "path": "runtime_assets/tools/check_g1_r07_checkout.py",
+      "sha256": "239e02190d7c552912543cb85a801ac2dd62138a524008f912ac7290443c3233"
+    },
+    {
+      "path": "runtime_assets/tools/check_g1_r07_door_physics.py",
+      "sha256": "267eff294e89b5da77b18bb21b86e1090e49098e13c26fffbc99e725c438a8bf"
+    },
+    {
+      "path": "runtime_assets/tools/check_g1_r07_edge_placement.py",
+      "sha256": "6e34ea3b314640a9234c1445d94c5de51eda067f9f5a17c6c57afd2968a43dee"
+    },
+    {
+      "path": "runtime_assets/tools/check_g1_r07_handle.py",
+      "sha256": "700ad842ac3619c23aacf61cafd653f3bf09d0396e24979051f7f83f85d2a278"
+    },
+    {
+      "path": "runtime_assets/tools/check_g1_r07_settle.py",
+      "sha256": "4bac1844419c64176ca62662f2da7710ec19919279567da6eb072d5a61034b43"
+    },
+    {
+      "path": "runtime_assets/tools/check_g1_r07_terminal_freeze.py",
+      "sha256": "d89ebba9985900c57f657de3c397a23c72167e5769c28ae6b5aa32fc2c6ffd5e"
+    },
+    {
+      "path": "runtime_assets/tools/check_g1_r08_bending_fall.py",
+      "sha256": "71204aad0254eac6214b8c2932cbf8fe10f9c689c394cbdf898bd0a3d0e16dc7"
+    },
+    {
+      "path": "runtime_assets/tools/check_g1_r08_handle.py",
+      "sha256": "07b99aa9041d1dfaa9ec44bfcf234d54c8161d16137ab78b4ecaaaf1a2d719e9"
+    },
+    {
+      "path": "runtime_assets/tools/check_g1_r10_cart_scoring.py",
+      "sha256": "9aeadd12507b145a52bdcf717b15a8583de0e8df4f58820a8375c53649e87c07"
+    },
+    {
+      "path": "runtime_assets/tools/check_g1_r11_barcode.py",
+      "sha256": "b1d48e18a565d9bc5c8f60c15b270afd0287587b55653ee271669826ddf1ea28"
+    },
+    {
+      "path": "runtime_assets/tools/check_g1_realtime_cpu.py",
+      "sha256": "91d6855cba7d281353ba84ff1faa595a0ef75b9785f32a5be7a82aad1cce7098"
+    },
+    {
+      "path": "runtime_assets/tools/check_g1_realtime_gc.py",
+      "sha256": "5ceaa6b76135a565a700b1a2ba2eea4b387da8612f98702daacf63802a79431b"
+    },
+    {
+      "path": "runtime_assets/tools/check_g1_realtime_stop.py",
+      "sha256": "ac0ad7ede96a6037a520c21a5efc6f6579141049dde9ac6c95d8f8a2be86c15f"
+    },
+    {
+      "path": "runtime_assets/tools/check_g1_render_schedule.py",
+      "sha256": "d1b04ff59bfbdc2b4569e2b2edcb27eb287d1573979aee696191d8d24115a763"
+    },
+    {
+      "path": "runtime_assets/tools/check_g1_reviewed_retail_geometry.py",
+      "sha256": "e271b960209c09bffbf205cd81bf63ed34a20422be51fa03ac505e31e6a5c538"
+    },
+    {
+      "path": "runtime_assets/tools/check_g1_scene_appearance.py",
+      "sha256": "aa726292f314ca3b244cc745d3ad979e2143637356085d47cef61d332d4e8534"
+    },
+    {
+      "path": "runtime_assets/tools/check_g1_scene_reset.py",
+      "sha256": "12547eb150b5e5892bffa82ad8bfe153bb8d483992c95bc7451bc4ec44798564"
+    },
+    {
+      "path": "runtime_assets/tools/check_g1_scoring_eval_pipeline.py",
+      "sha256": "084d3bf95cc701f7c572af509e99f669c316becfe11b2b3cca30ac221c846092"
+    },
+    {
+      "path": "runtime_assets/tools/check_g1_scoring_floor_drop.py",
+      "sha256": "2bec25f78e62d384a6e77495c6e1f27588234bc34211a5baf8acc9d9c0384302"
+    },
+    {
+      "path": "runtime_assets/tools/check_g1_scoring_h10_deposit.py",
+      "sha256": "eb3e72633b45611cf189bee8c8d00ece1e56a33b6b26874f77ec83dff8b2ecaa"
+    },
+    {
+      "path": "runtime_assets/tools/check_g1_scoring_h10_pedal.py",
+      "sha256": "90bf8fe1c2e6cc08044eac4b7a28860b6ea9c7da87b47330a4eb8bdf6748c48f"
+    },
+    {
+      "path": "runtime_assets/tools/check_g1_scoring_observer.py",
+      "sha256": "508944f17d447c216171c5cc5f3c619856b9270b9b2fbd2e9ecd7de45c141cbd"
+    },
+    {
+      "path": "runtime_assets/tools/check_g1_scoring_panel.py",
+      "sha256": "df43d3212565f4cf2023331ae524027725a284d924e3eba12460aa6f1d0c3101"
+    },
+    {
+      "path": "runtime_assets/tools/check_g1_scoring_region_cache.py",
+      "sha256": "20621153b242e557b0f222ccad42843e57ab41d00f193679200715514351865a"
+    },
+    {
+      "path": "runtime_assets/tools/check_g1_scoring_runtime.py",
+      "sha256": "be51ff0ac4b71f4a86f8f87aaffbcb91a6cac3320dfa14ef99e832f8bcddb983"
+    },
+    {
+      "path": "runtime_assets/tools/check_g1_sonic_arm_limits.py",
+      "sha256": "0abc0b5e8cdf56ad07cfe37b3dd268df58198cea0050f865a22b4f1c3c4302ab"
+    },
+    {
+      "path": "runtime_assets/tools/check_g1_sonic_collection.py",
+      "sha256": "b635012a2b369f1cbe95e3ccc1efb44e0cac8c1cf0b6add9b52c8ee38e613c25"
+    },
+    {
+      "path": "runtime_assets/tools/check_g1_sonic_cpu_engine.py",
+      "sha256": "1c5c81d4e3918ca60e8c1e36bcd41c43977d7958b50c0804c18dac4726ea71b4"
+    },
+    {
+      "path": "runtime_assets/tools/check_g1_sonic_instances.py",
+      "sha256": "076fa231ade6d5362fd0a6f363de63afd2031ae6b7fc7220f648935c8425c004"
+    },
+    {
+      "path": "runtime_assets/tools/check_g1_sonic_runtime.py",
+      "sha256": "c6a264883da3299ba48d0ea15bde9806c896a1f49d3653c033def685b584dd77"
+    },
+    {
+      "path": "runtime_assets/tools/check_g1_sonic_teleop.py",
+      "sha256": "b00ac17c165519a3540f8be167e22a4e7f6e506d17e2de24db85f10899f7fed0"
+    },
+    {
+      "path": "runtime_assets/tools/check_g1_spatial_episode_links.py",
+      "sha256": "d4de7c92c22fd7ff7a55cba7d79d257f68c4a9e88079e1871bc0502e98f66fa3"
+    },
+    {
+      "path": "runtime_assets/tools/check_g1_spatial_pipeline.py",
+      "sha256": "89b6950f4ccd7973c6e41b2b219d73b34d50d9bc983986f2e19a940c086ffc7b"
+    },
+    {
+      "path": "runtime_assets/tools/check_g1_spatial_randomization.py",
+      "sha256": "fe889f13da3d2024dcffe82feb771ac1a9c172a270a5dde17faa3b9bd3c10931"
+    },
+    {
+      "path": "runtime_assets/tools/check_g1_tactile.py",
+      "sha256": "47045b69bbbd6a5297c813321e6d079a7608efd24c7b2004c3564833beb96d7b"
+    },
+    {
+      "path": "runtime_assets/tools/check_g1_tactile_filter.py",
+      "sha256": "0ce95ce0ec1b3d1005cbd5434667fa5d6cdbec59c52946ff1a124d13a4a03f08"
+    },
+    {
+      "path": "runtime_assets/tools/check_g1_tactile_live.py",
+      "sha256": "2a0dc0bedae4e9bd6c63911c3c3775469e10eeb4cc848d3d64d046703145ec2d"
+    },
+    {
+      "path": "runtime_assets/tools/check_g1_tactile_visibility.py",
+      "sha256": "e26584796d7efa09eaee5ac9097f7327074072ef27fa35e58bf18859da576d2c"
+    },
+    {
+      "path": "runtime_assets/tools/check_g1_task_contact_scope.py",
+      "sha256": "437f2560398ab2cde4557e21fe72461580eb40f31b2eb1f6857a4998821874ef"
+    },
+    {
+      "path": "runtime_assets/tools/check_g1_task_expansion_integration.py",
+      "sha256": "95a172606c5b93cc04e16826ff870f0ef06485e6a498a325e122853bf8d2e124"
+    },
+    {
+      "path": "runtime_assets/tools/check_g1_task_scoring.py",
+      "sha256": "2b01c9b2ab8ad3b01dc87cfaec10a260424b69a1e6676c5adbbd180ac302c43e"
+    },
+    {
+      "path": "runtime_assets/tools/check_g1_teleop_monitor.py",
+      "sha256": "abc076abfa5f146058fa92c6918e1e995ad1636f40bb9663970e75f40fcf8299"
+    },
+    {
+      "path": "runtime_assets/tools/check_g1_tracking_wait.py",
+      "sha256": "fcde5ca656fae7c11abf335808c54630de25e2909fcc0cac93f948b7ae61a12e"
+    },
+    {
+      "path": "runtime_assets/tools/check_g1_wrist_recovery.py",
+      "sha256": "87fc621034a671cc08c5c43c694eaaa1998bd7e9332a82d2a939af6ee462534f"
+    },
+    {
+      "path": "runtime_assets/tools/check_h02_render_startup_retry.py",
+      "sha256": "66f1de4068032f07530e337f550fd59fd70fa39c6ad54ab54ee52c4e7a307942"
+    },
+    {
+      "path": "runtime_assets/tools/check_i10_cart_to_conveyor.py",
+      "sha256": "d898b359d053a60577cdc53497aae5b5cbcefb506f5cdb269654b961a61c02b4"
+    },
+    {
+      "path": "runtime_assets/tools/check_i10_conveyor_surface.py",
+      "sha256": "c98d031ba05ae50146c3c0c934038a23249c8b4a2908e81741ec216f882740fb"
+    },
+    {
+      "path": "runtime_assets/tools/check_i10_conveyor_to_pallet.py",
+      "sha256": "a0e651566274feab01d211a5e9a27115610a6968de59babefe07b7a42908c0b2"
+    },
+    {
+      "path": "runtime_assets/tools/check_i10_quality_cycles.py",
+      "sha256": "d78d77568b24e03191896b8bb184c9f5c43100386c6d6741942b995e749921a9"
+    },
+    {
+      "path": "runtime_assets/tools/check_photo_conference.py",
+      "sha256": "aba0b0109d996ac30246da042990d06565e9cadd8a94e2a11e3b631aed31b786"
+    },
+    {
+      "path": "runtime_assets/tools/check_photo_conference_dynamics.py",
+      "sha256": "638c31e9a490bc3821ae6e64d0434629520f63aeac9d8e9ff5f9f793b6fe421f"
+    },
+    {
+      "path": "runtime_assets/tools/check_reference_apartment_cloth_profile.py",
+      "sha256": "fc6160d709c6eb8295010e3cfa5094611641460131348f08924021de24fad5d9"
+    },
+    {
+      "path": "runtime_assets/tools/check_reference_apartment_realtime.py",
+      "sha256": "47fe35dfed5550a306cb5a8d0fe4d36d7de8aec3297bd130d8fec680a7fd663b"
+    },
+    {
+      "path": "runtime_assets/tools/check_reference_apartment_scene.py",
+      "sha256": "e9fc3f0fccc25983f81d0bace86d6fbf22fedf87cf6f515d660c7fda872de6de"
+    },
+    {
+      "path": "runtime_assets/tools/check_reset_appearance.py",
+      "sha256": "de45732ccb84de542d05db6fb004a17144f4768f71fe32c243e867ed00545961"
+    },
+    {
+      "path": "runtime_assets/tools/check_t001_scene.py",
+      "sha256": "88c4494dcefb8a0393ed8944cbdbd4bbe102e94dbdf40db3ba4e6c48e0db5c6a"
+    },
+    {
+      "path": "runtime_assets/tools/configs/g1_motion_quality.json",
+      "sha256": "7a94deb62592412884a94fa89ce8cff61fbfe761ea5f537ba280b0808358491e"
+    },
+    {
+      "path": "runtime_assets/tools/configs/g1_motion_quality_20261121_deep_bins.json",
+      "sha256": "05d03b9b9325c3a3992b0fb81d157b313b5df141e4e973afa16903f5d9fdaa2a"
+    },
+    {
+      "path": "runtime_assets/tools/configs/g1_motion_quality_20261121_expansion.json",
+      "sha256": "599986eea40360721c3db64ec52e77ff5ce40b8fe174b5b48cee02e660f3b690"
+    },
+    {
+      "path": "runtime_assets/tools/configs/g1_motion_quality_20261121_left_parts.json",
+      "sha256": "a892243ac576fb3c32f44d8dd71f760411cdde74cc1ef82770d870e9947c425a"
+    },
+    {
+      "path": "runtime_assets/tools/configs/g1_motion_quality_20261121_wide_flat_parts.json",
+      "sha256": "0f060d3cdc72e967ddd503cfeb23695412b5169f9c0acc9263290102be280f88"
+    },
+    {
+      "path": "runtime_assets/tools/configs/g1_motion_quality_20261122_office_renumber.json",
+      "sha256": "908b73c506164ccee76314680c7b742dd8d28f992ad9aaedc979ce9dc1438e0c"
+    },
+    {
+      "path": "runtime_assets/tools/configs/g1_motion_quality_20261122_r08_instant_scan.json",
+      "sha256": "50c7c49e3539af5b356ed3f0a383372dedae93f8dde5bf10f1cb1622ee56ed23"
+    },
+    {
+      "path": "runtime_assets/tools/configs/g1_motion_quality_20261122_r08_ray_hit.json",
+      "sha256": "7a94deb62592412884a94fa89ce8cff61fbfe761ea5f537ba280b0808358491e"
+    },
+    {
+      "path": "runtime_assets/tools/configs/g1_motion_quality_20261122_retail_renumber.json",
+      "sha256": "596a731dea64f8967400df3e3fc3555a5cca353a061a74972e299293280cdbea"
+    },
+    {
+      "path": "runtime_assets/tools/configs/g1_motion_quality_20261123_r10_cart.json",
+      "sha256": "8e6ca04dbe93e2151e682a0851def7c6144fde45123be03f98f57aa7f67056f5"
+    },
+    {
+      "path": "runtime_assets/tools/configs/g1_motion_quality_20261123_r10_no_stop.json",
+      "sha256": "2a61357e5711a96f2c4ed72c9b5f10ac9b2dce73bd321072fe1051c0230ee746"
+    },
+    {
+      "path": "runtime_assets/tools/configs/g1_motion_quality_20261123_r10_relaxed_handling.json",
+      "sha256": "010cab28dff18e632a0b097e7c8719e7f97176d1dd2774c4c80e605fde1e74e8"
+    },
+    {
+      "path": "runtime_assets/tools/configs/g1_motion_quality_20261123_r10_table_support.json",
+      "sha256": "4f9eabaa99a9cf62dc30f16c7b82422dcc64a505c9e790ea9c21d13629a78572"
+    },
+    {
+      "path": "runtime_assets/tools/configs/g1_motion_quality_20261124_i10_unload_conveyor.json",
+      "sha256": "41cc83b39c026992d6fe40d23ee0a3213d4459dc996dc52eb06c3277d30385f1"
+    },
+    {
+      "path": "runtime_assets/tools/configs/g1_motion_quality_20261124_r10_dock_area.json",
+      "sha256": "d44ea05024408280a0345135b4f2adebb6b9f173cd08ea2bded08db31b5b2088"
+    },
+    {
+      "path": "runtime_assets/tools/configs/g1_motion_quality_20261124_r10_dock_tolerance.json",
+      "sha256": "0de67e066a5f64e4f9df6696c29695f2ac254e9a5284f49064ef40cac59fe5f4"
+    },
+    {
+      "path": "runtime_assets/tools/configs/g1_motion_quality_20261125_i10_conveyor_pallet.json",
+      "sha256": "e44aceee915579b3ae81faae7023bb457f4eb2b07fa014db74bb20bae74803a8"
+    },
+    {
+      "path": "runtime_assets/tools/configs/g1_motion_quality_20261125_i10_outer_slot_reset_discard.json",
+      "sha256": "da755d8032d9cf347019de364fd52b40d7d1e000043c0e783a230f9212c06acd"
+    },
+    {
+      "path": "runtime_assets/tools/configs/g1_motion_quality_20261125_i10_right_slot_yaw90.json",
+      "sha256": "0c8434d5504e72f45f03d09a3380e9d04bbb239306de155b065cd07441ff389c"
+    },
+    {
+      "path": "runtime_assets/tools/configs/g1_motion_quality_20261125_i10_surface_support.json",
+      "sha256": "7f89dd2b127adcdc1ce0294a92dd2a935c734e8b234d6da2f02b270aa1889768"
+    },
+    {
+      "path": "runtime_assets/tools/configs/g1_motion_quality_20261125_i10_upper_edge_manual_finish.json",
+      "sha256": "761a9903f24bf56529f12cd01a8a297d14f9e57ad36e50483d70a9c04813943b"
+    },
+    {
+      "path": "runtime_assets/tools/configs/g1_motion_quality_20261201_unified_equal_weights.json",
+      "sha256": "a9c21333fcf0ded4e69f950aff7f000ce729aabb4fd8b9264d5b80eea0650d0d"
+    },
+    {
+      "path": "runtime_assets/tools/configs/g1_motion_quality_regrasp.json",
+      "sha256": "86f9191d2fa0df47c28b1622bcdcde8d354eed5cf18f008d2bdd591211d42ce5"
+    },
+    {
+      "path": "runtime_assets/tools/configs/g1_motion_quality_regrasp_20261123_r10_cart.json",
+      "sha256": "4471070d98d20bd97101594aeb7c185e9f26862882512d3d3d50b6f85e162e7a"
+    },
+    {
+      "path": "runtime_assets/tools/configs/g1_motion_quality_tasks.json",
+      "sha256": "4216284a92922cacae349cbe7ca06a87570c953e5e71de25d1048f01b6bb2e6c"
+    },
+    {
+      "path": "runtime_assets/tools/configs/g1_motion_quality_tasks_20261114.json",
+      "sha256": "bfbf89365bdd5143bb7a6cd64f4eb21dde2c2a9012d7f379d300c223812dcc5b"
+    },
+    {
+      "path": "runtime_assets/tools/configs/g1_motion_quality_tasks_20261114_o07_single_hand.json",
+      "sha256": "c8ab05d98b0aebb03733079be4dc28f1d63cb788ad7f8d883c97e853b5b54072"
+    },
+    {
+      "path": "runtime_assets/tools/configs/g1_motion_quality_tasks_20261114_partial_overhang.json",
+      "sha256": "0531df7c9d9dfd55294091ae9fd4440fcb52197039ae1436ddb86436c23f3ee6"
+    },
+    {
+      "path": "runtime_assets/tools/configs/g1_motion_quality_tasks_20261114_partial_overhang_v2.json",
+      "sha256": "281b8f200b6b0df9ab677a658161a707cad4140a1342723d25c81acc66b833b2"
+    },
+    {
+      "path": "runtime_assets/tools/configs/g1_motion_quality_tasks_20261121_deep_bins.json",
+      "sha256": "5f30027da4b6b6ef738bda14da9a29769438b1480be89b99d1ae9edce37ebe15"
+    },
+    {
+      "path": "runtime_assets/tools/configs/g1_motion_quality_tasks_20261121_expansion.json",
+      "sha256": "b677a9cf6550da78ed1a2eca2b4c290b0f55c3cf0ed48eaf195988ee717ed84d"
+    },
+    {
+      "path": "runtime_assets/tools/configs/g1_motion_quality_tasks_20261121_left_parts.json",
+      "sha256": "50213d3a18eb65703f3f0f6618458cbffedf22932192960aace06ca469f2cf32"
+    },
+    {
+      "path": "runtime_assets/tools/configs/g1_motion_quality_tasks_20261121_wide_flat_parts.json",
+      "sha256": "2191bdee2e6fdbe471f4fb1feb2708f810b5045b105b7286d38a354d4e676b79"
+    },
+    {
+      "path": "runtime_assets/tools/configs/g1_motion_quality_tasks_20261122_office_renumber.json",
+      "sha256": "ae56a30bbbd89f4585cc27c8ec0ad3516520c29c539920cefacc8cdac8401a45"
+    },
+    {
+      "path": "runtime_assets/tools/configs/g1_motion_quality_tasks_20261122_r08_instant_scan.json",
+      "sha256": "bbcaf84f743a7a940794ce326a898ea9753c3b18259fc7e65ddeeedec85c3fad"
+    },
+    {
+      "path": "runtime_assets/tools/configs/g1_motion_quality_tasks_20261122_r08_ray_hit.json",
+      "sha256": "4216284a92922cacae349cbe7ca06a87570c953e5e71de25d1048f01b6bb2e6c"
+    },
+    {
+      "path": "runtime_assets/tools/configs/g1_motion_quality_tasks_20261122_retail_renumber.json",
+      "sha256": "3850a7ea974e7f4a39b4914979174f70eb5284ed554a3e61921e772d96ca478a"
+    },
+    {
+      "path": "runtime_assets/tools/configs/g1_motion_quality_tasks_20261123_r10_backward_allowed.json",
+      "sha256": "bdd6ac04c60ce7152f426b4157d574fd3a09e101fe807d054a7030285f99c16f"
+    },
+    {
+      "path": "runtime_assets/tools/configs/g1_motion_quality_tasks_20261123_r10_cart.json",
+      "sha256": "951203b2c4fadf6909523cba26677131670a4269b8eae3e8d4c3645a49fdb015"
+    },
+    {
+      "path": "runtime_assets/tools/configs/g1_motion_quality_tasks_20261123_r10_heading_allowed.json",
+      "sha256": "f5359da21fdc78f5c8f418c2423722abc1beb5da1a7072809a96378fa160c40f"
+    },
+    {
+      "path": "runtime_assets/tools/configs/g1_motion_quality_tasks_20261123_r10_lateral_allowed.json",
+      "sha256": "91952343ac984c50ba128531ecea84a6b1911d30959312b804c874f244271f46"
+    },
+    {
+      "path": "runtime_assets/tools/configs/g1_motion_quality_tasks_20261123_r10_no_stop.json",
+      "sha256": "69c08d6cbf35de115a17c73013112791b9cf274d190114121a4ace40efc1466d"
+    },
+    {
+      "path": "runtime_assets/tools/configs/g1_motion_quality_tasks_20261123_r10_relaxed_handling.json",
+      "sha256": "4e5ecea7e914604836cabb9be9e3009d50f1be30c38db922edcd6ccf4087f00f"
+    },
+    {
+      "path": "runtime_assets/tools/configs/g1_motion_quality_tasks_20261123_r10_table_support.json",
+      "sha256": "a1df60b1dff128aeb361bdfe4465dfd3d979ba1c2a9d902b26ab41849ebdf231"
+    },
+    {
+      "path": "runtime_assets/tools/configs/g1_motion_quality_tasks_20261123_r10_wheel_support_fix.json",
+      "sha256": "ec6efe572fc4f030a53a2531e3e1a620cb9f6f6cb694910c73871e54ccd98216"
+    },
+    {
+      "path": "runtime_assets/tools/configs/g1_motion_quality_tasks_20261124_i10_unload_conveyor.json",
+      "sha256": "1b320c2faa6dcc41e064a8857dcc2d9c3fdc1a4357d092673bd4137dbf3cba38"
+    },
+    {
+      "path": "runtime_assets/tools/configs/g1_motion_quality_tasks_20261124_r10_dock_area.json",
+      "sha256": "d4914ebde509abf6b37b198767299988aa82e5d854eab4119baf7de0c3b10dc9"
+    },
+    {
+      "path": "runtime_assets/tools/configs/g1_motion_quality_tasks_20261124_r10_dock_tolerance.json",
+      "sha256": "48357686746ef03a9d3bfe9fca14437f32909b5ceeee926b52d4ba1a2e5387a6"
+    },
+    {
+      "path": "runtime_assets/tools/configs/g1_motion_quality_tasks_20261125_i10_conveyor_pallet.json",
+      "sha256": "be81b8b828f1cb7aa95f88aae0ad04f06ad7737c32b5c5c0feea10258b622ba4"
+    },
+    {
+      "path": "runtime_assets/tools/configs/g1_motion_quality_tasks_20261125_i10_outer_slot_reset_discard.json",
+      "sha256": "6782efd55704f3e5af6514ce5c57f18f475092355fbcc5c42f8d747fb74c639a"
+    },
+    {
+      "path": "runtime_assets/tools/configs/g1_motion_quality_tasks_20261125_i10_right_slot_yaw90.json",
+      "sha256": "a12235d34bd3ca97e46cbfad57c779b13fa0a2963a039f143b2bc2e3bda05c35"
+    },
+    {
+      "path": "runtime_assets/tools/configs/g1_motion_quality_tasks_20261125_i10_surface_support.json",
+      "sha256": "61a3580855736cd7411667e80f00f58bff0d1d8f68b4f1d6e041ad71e3e38e09"
+    },
+    {
+      "path": "runtime_assets/tools/configs/g1_motion_quality_tasks_20261125_i10_upper_edge_manual_finish.json",
+      "sha256": "01f41a9e0478c45279c77249583ae31c345e607681347303fcd8629845486a78"
+    },
+    {
+      "path": "runtime_assets/tools/configs/g1_scene_appearance_profiles.json",
+      "sha256": "e09ee468937279505c3cca1796a5ddc799548f87130dce40aec245229f021d15"
+    },
+    {
+      "path": "runtime_assets/tools/configs/g1_spatial_randomization.json",
+      "sha256": "e05c640d805af16c26b11828ddb5b6764c98f3dd5a7308c1e4b53c0a205a7aaa"
+    },
+    {
+      "path": "runtime_assets/tools/configs/g1_task_scoring_penalty.json",
+      "sha256": "e6ad913e9dc100be8e82ba8bbceda322334efab7c1473505955eceaea8f3230e"
+    },
+    {
+      "path": "runtime_assets/tools/configs/g1_task_scoring_regrasp_policy.json",
+      "sha256": "1217e0e44db1fddc3f8bc3876923de5685aeb94b7164f9e5314e36dae05c83e5"
+    },
+    {
+      "path": "runtime_assets/tools/configs/g1_task_scoring_rubric.json",
+      "sha256": "d421bc4fcb687ad97d6c6aae97f888523d05ed29e06440c98d0212d75e707025"
+    },
+    {
+      "path": "runtime_assets/tools/configs/g1_task_scoring_rubric_20261114.json",
+      "sha256": "e57be5e2b90134e8fe2346a6ee28b11d2d11bd8c6356d974ffa56793bdb0e395"
+    },
+    {
+      "path": "runtime_assets/tools/configs/g1_task_scoring_rubric_20261114_o07_single_hand.json",
+      "sha256": "e90eab8ca6435e858c1af96dfd8433d8b192ca4ec32c20884ac64dbc8e751e63"
+    },
+    {
+      "path": "runtime_assets/tools/configs/g1_task_scoring_rubric_20261114_partial_overhang.json",
+      "sha256": "4e92d4ecd4763c8007a24e04a1af35cc23d14c5dfcc41566e3f9d55bf6e0417b"
+    },
+    {
+      "path": "runtime_assets/tools/configs/g1_task_scoring_rubric_20261114_partial_overhang_v2.json",
+      "sha256": "9f6f651c5091eb0b365aa13ac8c1998c66c9bfad8f006ba87d2e0b741da5dfab"
+    },
+    {
+      "path": "runtime_assets/tools/configs/g1_task_scoring_rubric_20261121_deep_bins.json",
+      "sha256": "8dc9e6ca2fd55bc4616981da991352f6e81ec0d888363e65fb9e6a5784dfb80a"
+    },
+    {
+      "path": "runtime_assets/tools/configs/g1_task_scoring_rubric_20261121_expansion.json",
+      "sha256": "8dfcbf64cf3256683e9be4eec34c8b4533c1e616a5ff7c434a229660293d924a"
+    },
+    {
+      "path": "runtime_assets/tools/configs/g1_task_scoring_rubric_20261121_left_parts.json",
+      "sha256": "df649621b6e5117cc5a8216e7e7ae862f696e12ae5d12e14b88c69b0c583171d"
+    },
+    {
+      "path": "runtime_assets/tools/configs/g1_task_scoring_rubric_20261121_wide_flat_parts.json",
+      "sha256": "3005cb3c52496d6ecd3c4db8d79f42290cb6685c938c08a8a4cd6239b826ed40"
+    },
+    {
+      "path": "runtime_assets/tools/configs/g1_task_scoring_rubric_20261122_office_renumber.json",
+      "sha256": "abfc75d45b4ea59f340353c5a67ec4cab0c84001781d1ccca7b82da23d5d09fa"
+    },
+    {
+      "path": "runtime_assets/tools/configs/g1_task_scoring_rubric_20261122_r08_instant_scan.json",
+      "sha256": "044678fa9aa852c685b451a7a95a349f0ab6beb90f4aa38e252ae4b8f25c4275"
+    },
+    {
+      "path": "runtime_assets/tools/configs/g1_task_scoring_rubric_20261122_r08_ray_hit.json",
+      "sha256": "8a8ced6fe9d67ebd3d85e1ae033f37895ec220c2805a52bcfa7fce3083422c95"
+    },
+    {
+      "path": "runtime_assets/tools/configs/g1_task_scoring_rubric_20261122_retail_renumber.json",
+      "sha256": "1dcc782f241a91e88d2cdc4b760444ea82a39096fafb835bb448cb825aa6d962"
+    },
+    {
+      "path": "runtime_assets/tools/configs/g1_task_scoring_rubric_20261123_r06_stable_checkout.json",
+      "sha256": "d421bc4fcb687ad97d6c6aae97f888523d05ed29e06440c98d0212d75e707025"
+    },
+    {
+      "path": "runtime_assets/tools/configs/g1_task_scoring_rubric_20261123_r10_backward_allowed.json",
+      "sha256": "fbc67c17c71adeac6daec34a77593493ea463eaca83087cb6e418db26c4bf312"
+    },
+    {
+      "path": "runtime_assets/tools/configs/g1_task_scoring_rubric_20261123_r10_cart.json",
+      "sha256": "34188f87dc965f3c50f681d6e6fa45c0e658c12f1f41b9f937f976f399d39569"
+    },
+    {
+      "path": "runtime_assets/tools/configs/g1_task_scoring_rubric_20261123_r10_heading_allowed.json",
+      "sha256": "ecc25348b7ddcf48462204e9545f59bcf1a0e08dd2fd766d5b73dd3f42c29246"
+    },
+    {
+      "path": "runtime_assets/tools/configs/g1_task_scoring_rubric_20261123_r10_lateral_allowed.json",
+      "sha256": "5e19d1f3db3d334cb0d5f9f15e96c3c83760165c450bfe99e715b1e58dd09cc4"
+    },
+    {
+      "path": "runtime_assets/tools/configs/g1_task_scoring_rubric_20261123_r10_no_stop.json",
+      "sha256": "29e1d25400a1e337ebb1f6f5a4d8372891383d0f80db418b543e0cb95346975d"
+    },
+    {
+      "path": "runtime_assets/tools/configs/g1_task_scoring_rubric_20261123_r10_relaxed_handling.json",
+      "sha256": "2e435a9d56c8084c30128d1f4f3e399b447a81cd588a041d45376c227e10a65c"
+    },
+    {
+      "path": "runtime_assets/tools/configs/g1_task_scoring_rubric_20261123_r10_table_support.json",
+      "sha256": "0214cf04416d19d19cf68e04831451c9c26a9a467eead50e28b6884b6ff9f26b"
+    },
+    {
+      "path": "runtime_assets/tools/configs/g1_task_scoring_rubric_20261123_r10_wheel_support_fix.json",
+      "sha256": "85eabbbc6fcde1af25246e6e07561366304bcdd006df026682171ee46aa6e767"
+    },
+    {
+      "path": "runtime_assets/tools/configs/g1_task_scoring_rubric_20261124_i10_unload_conveyor.json",
+      "sha256": "643830c8aa626dcf8869ff1444630c8a6b6d7e4e634546b5d436f1b23756a1ed"
+    },
+    {
+      "path": "runtime_assets/tools/configs/g1_task_scoring_rubric_20261124_r10_dock_area.json",
+      "sha256": "92abd530e01b0a221327fc4ec93f4d1b4249f92c58b08921e951ed81f586b7fe"
+    },
+    {
+      "path": "runtime_assets/tools/configs/g1_task_scoring_rubric_20261124_r10_dock_tolerance.json",
+      "sha256": "59c89a5db28863de5dd6148d97ca0d1b655cb7354a86e91ce5ec78f050431e17"
+    },
+    {
+      "path": "runtime_assets/tools/configs/g1_task_scoring_rubric_20261125_i10_conveyor_pallet.json",
+      "sha256": "889f10a2e29e69918cf93fed29c6a26133ba0dbeda4761e6c04450f298cf4f03"
+    },
+    {
+      "path": "runtime_assets/tools/configs/g1_task_scoring_rubric_20261125_i10_outer_slot_reset_discard.json",
+      "sha256": "241c2ef2b82fa5b853659a373af64d99ba3931dce925bbc63a2fb9408c39e775"
+    },
+    {
+      "path": "runtime_assets/tools/configs/g1_task_scoring_rubric_20261125_i10_right_slot_yaw90.json",
+      "sha256": "e7afb3060cb212969d5536f7e6122d911eb54e73ee4b5bf5b24a3f37c3a0d394"
+    },
+    {
+      "path": "runtime_assets/tools/configs/g1_task_scoring_rubric_20261125_i10_surface_support.json",
+      "sha256": "f935abf4ae63b1f79fff91f53f29d18f0786a47b627ca1a6524c00ae91d701d4"
+    },
+    {
+      "path": "runtime_assets/tools/configs/g1_task_scoring_rubric_20261125_i10_upper_edge_manual_finish.json",
+      "sha256": "a54e37bef2eca3f58e53722720b966203cd6378a4f2d1a639dbe0eae138fc341"
+    },
+    {
+      "path": "runtime_assets/tools/configs/g1_task_scoring_rubric_20261201_unified_equal_weights.json",
+      "sha256": "75663c503332795a8f341b0c9b6d155e417487d51aa34a8094dfe81b551def84"
+    },
+    {
+      "path": "runtime_assets/tools/configs/g1_task_scoring_thresholds.json",
+      "sha256": "ce8d626f1059ba3262420e3a62133a309d35afddfea451b85eaf59d570336d93"
+    },
+    {
+      "path": "runtime_assets/tools/configs/g1_task_scoring_thresholds_20261120_r08_bending.json",
+      "sha256": "a711e2013df8dc5c4c20983510c3dc6dafc606b38a011e12e19873dd73d58202"
+    },
+    {
+      "path": "runtime_assets/tools/configs/g1_task_scoring_thresholds_20261121_deep_bins.json",
+      "sha256": "901d7a21dcc08ebc66aa1eb4699fa95a91ef910069fbd6f91097ced2d2007e7d"
+    },
+    {
+      "path": "runtime_assets/tools/configs/g1_task_scoring_thresholds_20261121_expansion.json",
+      "sha256": "aa9ea41dba8cf820f60365efe5b84ff0c8a865102137c505171265623b5ebb4a"
+    },
+    {
+      "path": "runtime_assets/tools/configs/g1_task_scoring_thresholds_20261121_left_parts.json",
+      "sha256": "ae40d0649bd47fa5339a85c9ebcfc01f8ced2173afa62923aa4a8e2ecf499930"
+    },
+    {
+      "path": "runtime_assets/tools/configs/g1_task_scoring_thresholds_20261121_wide_flat_parts.json",
+      "sha256": "649e7cec2af2167e9435607cce11a1325d8e167d2e0265ef6ac76e84a3060c2f"
+    },
+    {
+      "path": "runtime_assets/tools/configs/g1_task_scoring_thresholds_20261122_office_renumber.json",
+      "sha256": "75c6dcfb6239971ca6a9850c250a194e13299fd940c24370cbea9f22f4e3b3d5"
+    },
+    {
+      "path": "runtime_assets/tools/configs/g1_task_scoring_thresholds_20261122_r08_instant_scan.json",
+      "sha256": "5c9ef31f91726bb32e2d8396f72ab1053721ad7c888982de9b90cee66cf7a274"
+    },
+    {
+      "path": "runtime_assets/tools/configs/g1_task_scoring_thresholds_20261122_r08_ray_hit.json",
+      "sha256": "685ca202831036334ec40e02f291dd23227634daa1df080133e22c6d237d60fd"
+    },
+    {
+      "path": "runtime_assets/tools/configs/g1_task_scoring_thresholds_20261122_retail_renumber.json",
+      "sha256": "6e11ba56ffdc111df9267ca70186c38d39ef9f46cac9360726f452646a1b0a3a"
+    },
+    {
+      "path": "runtime_assets/tools/configs/g1_task_scoring_thresholds_20261123_r06_stable_checkout.json",
+      "sha256": "ce8d626f1059ba3262420e3a62133a309d35afddfea451b85eaf59d570336d93"
+    },
+    {
+      "path": "runtime_assets/tools/configs/g1_task_scoring_thresholds_20261123_r10_backward_allowed.json",
+      "sha256": "bf0a80e8bd99492da637869b3f99abf746b8e6566352a705ebc4ab20b564936c"
+    },
+    {
+      "path": "runtime_assets/tools/configs/g1_task_scoring_thresholds_20261123_r10_cart.json",
+      "sha256": "768ab0b163dc076c45459c7df365dcc8c0e6c46370fa2c89fcc9d58d1409c2ff"
+    },
+    {
+      "path": "runtime_assets/tools/configs/g1_task_scoring_thresholds_20261123_r10_heading_allowed.json",
+      "sha256": "5511a8c6a1abe4b89d631b6947f686d824d43937328d01ffec2d9088e7c0a2e2"
+    },
+    {
+      "path": "runtime_assets/tools/configs/g1_task_scoring_thresholds_20261123_r10_lateral_allowed.json",
+      "sha256": "9387e97166b08249ad5cdcc98735bd8123c7fff23b24b9ced684706af9c0e7a0"
+    },
+    {
+      "path": "runtime_assets/tools/configs/g1_task_scoring_thresholds_20261123_r10_no_stop.json",
+      "sha256": "39f37e64b64ea7e370bbe700d43484a0235c2b14fec2cc0a157d5968117e2c38"
+    },
+    {
+      "path": "runtime_assets/tools/configs/g1_task_scoring_thresholds_20261123_r10_relaxed_handling.json",
+      "sha256": "c6330dfc49398983904068bcaaac1d3c21f62647641287671e0d196b06afda47"
+    },
+    {
+      "path": "runtime_assets/tools/configs/g1_task_scoring_thresholds_20261123_r10_table_support.json",
+      "sha256": "45086b954ea070339457cddeb5c090fc7119b81d02eb7b537a3eb5f7503bc616"
+    },
+    {
+      "path": "runtime_assets/tools/configs/g1_task_scoring_thresholds_20261123_r10_wheel_support_fix.json",
+      "sha256": "e782c325626fa3022b376d4391c9f77c30b40d449b3a10ef4cb49a62e796634e"
+    },
+    {
+      "path": "runtime_assets/tools/configs/g1_task_scoring_thresholds_20261124_i10_unload_conveyor.json",
+      "sha256": "f4057100e7e1fb7935f0c60c591ea4d1640585e2e11993f6cda00d52eee71a6b"
+    },
+    {
+      "path": "runtime_assets/tools/configs/g1_task_scoring_thresholds_20261124_r10_dock_area.json",
+      "sha256": "03dffe10ff5f9758643e78d34bb515e866a72f1f8cbe5f651221ef82be9bc2ca"
+    },
+    {
+      "path": "runtime_assets/tools/configs/g1_task_scoring_thresholds_20261124_r10_dock_tolerance.json",
+      "sha256": "65af44a941e4be6d9f1dec8001e2bfdb331bee48a6e14870981a0b7e2cfa99d4"
+    },
+    {
+      "path": "runtime_assets/tools/configs/g1_task_scoring_thresholds_20261125_i10_conveyor_pallet.json",
+      "sha256": "733ba296ea46703b0b18108f695976c473f2f814242cc6cc09ce48e224db563e"
+    },
+    {
+      "path": "runtime_assets/tools/configs/g1_task_scoring_thresholds_20261125_i10_outer_slot_reset_discard.json",
+      "sha256": "9aabc2c6aa691259048fe224c665c1f5f7ad6963f696d26b6ba4039ee94fee1d"
+    },
+    {
+      "path": "runtime_assets/tools/configs/g1_task_scoring_thresholds_20261125_i10_right_slot_yaw90.json",
+      "sha256": "5a2f81ef5bd586f2672adb85daf4c81a822544ca4d08011875134ab16f2fff5d"
+    },
+    {
+      "path": "runtime_assets/tools/configs/g1_task_scoring_thresholds_20261125_i10_surface_support.json",
+      "sha256": "222b71f8439b275dc3d8471b00dd7cfe8491efd7664e7db577613d98bcaf3e52"
+    },
+    {
+      "path": "runtime_assets/tools/configs/g1_task_scoring_thresholds_20261125_i10_upper_edge_manual_finish.json",
+      "sha256": "78825411f1e828efe4e1a3651c9723b53c55ebd79738af494b0f049e39000490"
+    },
+    {
+      "path": "runtime_assets/tools/configs/g1_task_scoring_thresholds_20261201_unified_equal_weights.json",
+      "sha256": "f2bee6d989a299f14a06000f2cb612c8b8687771e37580d36deb430d80570054"
+    },
+    {
+      "path": "runtime_assets/tools/curate_H01_clean.py",
+      "sha256": "7aa0c7862091ca51951b6fba11108e1c993ffb208d7f24d1e5146ea9b8117904"
+    },
+    {
+      "path": "runtime_assets/tools/factory_scoring_20261123/__init__.py",
+      "sha256": "31c23707d6cde8b8dfed786ae283dc585a9a229d8d0db3b445f0f1090b994fe0"
+    },
+    {
+      "path": "runtime_assets/tools/factory_scoring_20261123/g1_contact_visibility.py",
+      "sha256": "b3a108c61767af08451a8d6f025667aca823387e46fb6a72277fbf9b0613a6e0"
+    },
+    {
+      "path": "runtime_assets/tools/factory_scoring_20261123/g1_motion_quality.py",
+      "sha256": "c6ff244f7a17cf9d28913cc963b9d45ea48afa84d5ea8eb6ea8006575673e18c"
+    },
+    {
+      "path": "runtime_assets/tools/factory_scoring_20261123/g1_motion_quality_observer.py",
+      "sha256": "5e40a42ccdf9268890838b9fccc114fe7261f3e54242fcdc64c2c4b7ba4d1e53"
+    },
+    {
+      "path": "runtime_assets/tools/factory_scoring_20261123/g1_recoverable_deviations.py",
+      "sha256": "1564569aa5c3292a52861b1f004988f434c559e7267db9cb079737faa18b1721"
+    },
+    {
+      "path": "runtime_assets/tools/factory_scoring_20261123/g1_scoring_observer.py",
+      "sha256": "bb0bd1160916fa216d6940f93c300fc6e4acb1b79358a388121a0c197d1001ba"
+    },
+    {
+      "path": "runtime_assets/tools/factory_scoring_20261123/g1_task_scoring.py",
+      "sha256": "f45b6a228820036f693d9beda4497f9fb6e5871fcc255be035a8a26713056e4b"
+    },
+    {
+      "path": "runtime_assets/tools/g1_a05_benchmark.py",
+      "sha256": "a0eede3e57efa3a2a79f21a78715c00f82a27102eff1b60d6a0982e8397556cc"
+    },
+    {
+      "path": "runtime_assets/tools/g1_a05_measurements.py",
+      "sha256": "cd4ee0afc060d9ed1f30e4ab778d8e4f2b8fd73d6757607c41d0bc0475911c4a"
+    },
+    {
+      "path": "runtime_assets/tools/g1_a05_quality.py",
+      "sha256": "c2fb56fba7adb5bfafb18afd570bd1e3c1b4645015a4d9c079eee88e5df191c1"
+    },
+    {
+      "path": "runtime_assets/tools/g1_benchmark_results.py",
+      "sha256": "6b9f5b05b539901038849f6b64fc004282a7c36120929d5bb0941e8526fc2cb9"
+    },
+    {
+      "path": "runtime_assets/tools/g1_camera_client.py",
+      "sha256": "27c54db8c6a55286b59110280ecbe23b7caff47ad3073c857016a93396ca35f4"
+    },
+    {
+      "path": "runtime_assets/tools/g1_camera_preview.py",
+      "sha256": "8929755c9eca87625484cf220ef21b598b2fe0bcfa9733bb92dd0d7994954810"
+    },
+    {
+      "path": "runtime_assets/tools/g1_capture_quality.py",
+      "sha256": "651f9a694713324a18e31cd6ec67606c317aad66d35a7dd45c291c4c5cfbe967"
+    },
+    {
+      "path": "runtime_assets/tools/g1_capture_stream.py",
+      "sha256": "550c7d9baeb35912e9061edc0e66f07363cd44b53ef4b1fcb92bfca2fedb5429"
+    },
+    {
+      "path": "runtime_assets/tools/g1_checkpoint_benchmark.py",
+      "sha256": "027e1913435de5ce97428e1afdb83dca6cfc328eaec5addfd685706b232e597c"
+    },
+    {
+      "path": "runtime_assets/tools/g1_closeup_view.py",
+      "sha256": "975ae9351d13b13e2883247f930b2a341bfe5d4a27fee344b745a8c0924f2212"
+    },
+    {
+      "path": "runtime_assets/tools/g1_collect_pico_logs.py",
+      "sha256": "1aeb0d54c764818dbf2585e532e9af19ddeb80299e7edc8594abed97dc601221"
+    },
+    {
+      "path": "runtime_assets/tools/g1_collection_status.py",
+      "sha256": "aaab38696fe063ac5e0d2f444ecaf3d925d8b98c33fb1a7191f7f16e7550fcb9"
+    },
+    {
+      "path": "runtime_assets/tools/g1_contact_visibility.py",
+      "sha256": "db028039cfceb80bb60e42120f3de58cb9ba9a9b741ec29c130000bb715d0084"
+    },
+    {
+      "path": "runtime_assets/tools/g1_dataset_efficiency.py",
+      "sha256": "4064556c82e8b3057ed99cba585556b79dc5a94b03ec24426e7f8ab40c73e02e"
+    },
+    {
+      "path": "runtime_assets/tools/g1_dataset_reference.py",
+      "sha256": "5793a10ccb9ac6745278e376d928616110576a251e7d3946513ac7ea6d7660ec"
+    },
+    {
+      "path": "runtime_assets/tools/g1_dataset_subset_metadata.py",
+      "sha256": "1163f62b7df7fadb33c083d619e8ec97f3da38270e4cf1170dc6de021a760ed5"
+    },
+    {
+      "path": "runtime_assets/tools/g1_dataset_token_sender.py",
+      "sha256": "5fdc40a2eb81201a686eeb6eb7139c27e10fcebb0bf3dd9bf51af805f9b4e1e6"
+    },
+    {
+      "path": "runtime_assets/tools/g1_deferred_autorender.py",
+      "sha256": "c8709169b88b80de35b9134e0fd27ec8dc2dfe4e4354e6dcf31d4e6466d3483e"
+    },
+    {
+      "path": "runtime_assets/tools/g1_deferred_dataset.py",
+      "sha256": "933c87cbd8c9be1dd6e2758c493d051d6420c14b722c1193f7557b92b312bf49"
+    },
+    {
+      "path": "runtime_assets/tools/g1_deferred_episode.py",
+      "sha256": "acf5bfda85d491c3aaa334e8f23d165fadd30922df5a8e5544ab0c1f71c2b50e"
+    },
+    {
+      "path": "runtime_assets/tools/g1_deferred_episode_capture.py",
+      "sha256": "ca4166d7a8d54594d267e2e49b1747e08ea8f8f55079fb091bc59564c6ab3394"
+    },
+    {
+      "path": "runtime_assets/tools/g1_dex3_demo.py",
+      "sha256": "ef7be76b07e9a18b51ded3e20ac6dede20407acec6613e9e8348d938964447f6"
+    },
+    {
+      "path": "runtime_assets/tools/g1_dex3_tactile_dds.py",
+      "sha256": "2934109a8cafedda7f4fd110a6fb3773d88554b0db37dc0b1d331d587ec31f7e"
+    },
+    {
+      "path": "runtime_assets/tools/g1_equal_quality.py",
+      "sha256": "0cc8f361c236f14c190d9c42a13b3bc799bb4cdbc35ec906f4bdfb010386fd34"
+    },
+    {
+      "path": "runtime_assets/tools/g1_factory_parts_camera.py",
+      "sha256": "94eef2f5f0ea4313ab7fb0f3aa012523409906d3c097384b93db45e7009b0e95"
+    },
+    {
+      "path": "runtime_assets/tools/g1_factory_scoring_backend.py",
+      "sha256": "e6402789d7a500ccbdfc01df6eb331ec9b007151dbf44dae8f7a18852721d220"
+    },
+    {
+      "path": "runtime_assets/tools/g1_filter_discarded.py",
+      "sha256": "829e3d990dc313b823ed2cc9bd2e7e2089b0db977f587d7cdb49aa15ac0dafd6"
+    },
+    {
+      "path": "runtime_assets/tools/g1_head_camera_view.py",
+      "sha256": "33bc9bcd59f38ac1cddc0a8ac6687ec1cf58a369e9c6830ed4e22ddbc84e5f52"
+    },
+    {
+      "path": "runtime_assets/tools/g1_humanoidbench_bridge.py",
+      "sha256": "6b4e2237006924938e3c1505bb6484d3403695979738ea90d77dc9e3146b79aa"
+    },
+    {
+      "path": "runtime_assets/tools/g1_humanoidbench_camera_mounts.py",
+      "sha256": "2eb3e61d04c1cf5e31bc68f3ee629bd9280b41c6c2582aea21b93f34c3e635e1"
+    },
+    {
+      "path": "runtime_assets/tools/g1_humanoidbench_cameras.py",
+      "sha256": "cf3f5a06e8530bbcfd1a9c4603c2203eb3f22c4dee6ffed36baef0ad2b0ed8fb"
+    },
+    {
+      "path": "runtime_assets/tools/g1_humanoidbench_chair_collision.py",
+      "sha256": "73683c270651eec70f8f6011903553f786586383b9cfd4dca28abbebe7942334"
+    },
+    {
+      "path": "runtime_assets/tools/g1_humanoidbench_display.py",
+      "sha256": "fef2bb0618d89bb3c01ad3ac99b82df623bc5a37a4df1c7cef016f8029a6bcf7"
+    },
+    {
+      "path": "runtime_assets/tools/g1_humanoidbench_door.py",
+      "sha256": "74de04a989bf916f3edd1d233c2e49530af3811021d9da2b1499f279f89154f6"
+    },
+    {
+      "path": "runtime_assets/tools/g1_humanoidbench_eval.py",
+      "sha256": "71255721a0da063362f73d1e0227b9bfcee2a8bfcf56d059fe00d1d0b55c44cf"
+    },
+    {
+      "path": "runtime_assets/tools/g1_humanoidbench_factory_cart.py",
+      "sha256": "599a91ad7b603dae7212a079cc18e56041607f4c61386096efbb41971515e901"
+    },
+    {
+      "path": "runtime_assets/tools/g1_humanoidbench_grasp_assist.py",
+      "sha256": "1f0051b46b3148c583de8393512e53aa602589e7c5d0a05930ff128765441b2e"
+    },
+    {
+      "path": "runtime_assets/tools/g1_humanoidbench_h07_washer.py",
+      "sha256": "39bf41361954ae3fc80a58817fc59bdfc09ab692fc00e5606b4f6bb7c22f30b8"
+    },
+    {
+      "path": "runtime_assets/tools/g1_humanoidbench_i10_box_contact.py",
+      "sha256": "dad11a315d053d3d505c93651e9344f3b30d6b4e68269a3e3bf3b96af093b49c"
+    },
+    {
+      "path": "runtime_assets/tools/g1_humanoidbench_inventory.py",
+      "sha256": "342b115790cdc9df1d67ae5edee2d060cdd6c9cb94e7bd1eb081ee13a85e184d"
+    },
+    {
+      "path": "runtime_assets/tools/g1_humanoidbench_isaac.py",
+      "sha256": "b5a4fd931cdeb3228e8efbe787fee7137fb9ac602b87d90a4526e1a52151f154"
+    },
+    {
+      "path": "runtime_assets/tools/g1_humanoidbench_mujoco_cameras.py",
+      "sha256": "a8d8b7e6ac6c2970d254f88e7a73dac90f053184f9fc0ea34f1edd5ab92926f4"
+    },
+    {
+      "path": "runtime_assets/tools/g1_humanoidbench_part_contacts.py",
+      "sha256": "528bc8508d8e7d392c2b167d62699bf7a92547904ff20074107094091b3c1638"
+    },
+    {
+      "path": "runtime_assets/tools/g1_humanoidbench_perf.py",
+      "sha256": "bbd3d6d14f8b6af066d25005a3f24e0d87de440a0dacfa4dd7f6466ec36d17b3"
+    },
+    {
+      "path": "runtime_assets/tools/g1_humanoidbench_r05_shelf.py",
+      "sha256": "7ee0aef30722a83538a876d2c68c3684eda17fd3c43dc49853679fc49ba6c836"
+    },
+    {
+      "path": "runtime_assets/tools/g1_humanoidbench_r06_shelf.py",
+      "sha256": "5654ea15c83c21b47ee44dfa6c0a67e4e684bd46faad0f671d19cc395c586fe4"
+    },
+    {
+      "path": "runtime_assets/tools/g1_humanoidbench_r07_checkout.py",
+      "sha256": "9c0c63c66fa1efbd4f90ad1663dcb245d800b41944e2f806d395246d732c06b1"
+    },
+    {
+      "path": "runtime_assets/tools/g1_humanoidbench_r08_handle.py",
+      "sha256": "0e7884e9fa0343258c11485616efe74aa643711e1253bce4eddadb66906155e3"
+    },
+    {
+      "path": "runtime_assets/tools/g1_humanoidbench_r10_cart.py",
+      "sha256": "1fec6a3dfa4141d9ca88ef217db0b9789432beeaf8b2412735df413f05bfd9f6"
+    },
+    {
+      "path": "runtime_assets/tools/g1_humanoidbench_realtime_cpu.py",
+      "sha256": "8c00754aff6eb1c2fd08190d092bfb93c5c58f6f8675863df6814b4841fa2683"
+    },
+    {
+      "path": "runtime_assets/tools/g1_humanoidbench_regions.py",
+      "sha256": "e2002ed5180bf89e66545b8273adc26f4cd7ace0876777bd5da7312a8bd86512"
+    },
+    {
+      "path": "runtime_assets/tools/g1_humanoidbench_scanner_usd.py",
+      "sha256": "43fde576c326fe36712948762962ef2af422a7eac9e6e47d7f2e2c5e3e21304e"
+    },
+    {
+      "path": "runtime_assets/tools/g1_humanoidbench_scanner_visual.py",
+      "sha256": "9c725a8a27aec6f36bb4a0c0a4f2817e867cbff5f5db87399b26c5fca3de17c6"
+    },
+    {
+      "path": "runtime_assets/tools/g1_humanoidbench_scene_overrides.py",
+      "sha256": "d5244455355a5e58f7fee23d2cff9a9b35c89585cde79bcd3d2c978e1288fa59"
+    },
+    {
+      "path": "runtime_assets/tools/g1_humanoidbench_stream.py",
+      "sha256": "57f0ddc139062a9ecf7a7884dfa39242272a2b455139376f8a3bedd8eef48444"
+    },
+    {
+      "path": "runtime_assets/tools/g1_humanoidbench_tasks.py",
+      "sha256": "be83ec68f9a6beb5ccc19eb7aa14c05f2946cc2ec359bcc5a8657b117df9fea2"
+    },
+    {
+      "path": "runtime_assets/tools/g1_humanoidbench_teleop.py",
+      "sha256": "bfb7c97764480c79bc11054967874c848f78cf8defd48de8c921fcc47f30398b"
+    },
+    {
+      "path": "runtime_assets/tools/g1_humanoidbench_viewer.py",
+      "sha256": "f6266652876e7adfaffc9b41472c83af6ec56ef8eae721b9e831ea3dc82428d8"
+    },
+    {
+      "path": "runtime_assets/tools/g1_humanoidbench_visibility.py",
+      "sha256": "ce0f3975d129ffecf00a812bcbc365882bd25b81aa9bd566fecb9bbbd51aae08"
+    },
+    {
+      "path": "runtime_assets/tools/g1_latency_annotations.py",
+      "sha256": "d2aca90f404c3f836ec3fc95236d2e55f8c0b9525d1e8991454a67d6079deb37"
+    },
+    {
+      "path": "runtime_assets/tools/g1_local_render.py",
+      "sha256": "85f323524bb67fcaf1c7f8480be5e8e63ab5d013f9c2b70bf7c856ff271b9ecf"
+    },
+    {
+      "path": "runtime_assets/tools/g1_local_render_compare.py",
+      "sha256": "37354e571c84920857aee21626ea6f3a77b8db6e1ca5e36e91ca5bdb2c7ce5f6"
+    },
+    {
+      "path": "runtime_assets/tools/g1_local_render_parallel.py",
+      "sha256": "5d7dba432a703095b408eba31029539a2b410137a1baa4ad57dc9988be69d658"
+    },
+    {
+      "path": "runtime_assets/tools/g1_locomotion/__init__.py",
+      "sha256": "443ee29b6dca5a800c17a51b2da6a51380b37f683c8e351eceb29af7ce946e80"
+    },
+    {
+      "path": "runtime_assets/tools/g1_locomotion/controller.py",
+      "sha256": "08367b97a7376bf1f87b17e666fa5eb232615fb56ffb98a203a668ed9eec2e85"
+    },
+    {
+      "path": "runtime_assets/tools/g1_locomotion/run.py",
+      "sha256": "741ab32717fb90becafbf0a4d04cb4a6bb3502db868aac12df812a53a4043f98"
+    },
+    {
+      "path": "runtime_assets/tools/g1_locomotion/scene.py",
+      "sha256": "fc5712e52768378849dceebcf3cf0dbd02f21cb60bdfe8a943a4450fa9fb4468"
+    },
+    {
+      "path": "runtime_assets/tools/g1_motion_quality.py",
+      "sha256": "931f9a113cf3333be32738cef40e98d03fd3451cdcd9649f01e7d42bccb372d6"
+    },
+    {
+      "path": "runtime_assets/tools/g1_motion_quality_dataset.py",
+      "sha256": "9310f58d6540d7c394a1b0b3cfd3c5651a5b25b124a1c3c17af66a0d5da0b57a"
+    },
+    {
+      "path": "runtime_assets/tools/g1_motion_quality_io.py",
+      "sha256": "61e232c7b2bb449c087e9c7fc9ebe8791c84775a9b68a13e146fa6127a975632"
+    },
+    {
+      "path": "runtime_assets/tools/g1_motion_quality_observer.py",
+      "sha256": "afca1ebca1821f1408e3b66c2b5139e694c91271f3e5c8371749b5e13ae352c1"
+    },
+    {
+      "path": "runtime_assets/tools/g1_phase_completion.py",
+      "sha256": "5a58508db874ff646caa2ec1ae97fa9e908eafb6221dacacd602cd5ea20cd114"
+    },
+    {
+      "path": "runtime_assets/tools/g1_pico_pitch.py",
+      "sha256": "9af6dff9a9a8eaf42b058c17c66683db838b5b1f81e84fd1988a0f5d2f73c70d"
+    },
+    {
+      "path": "runtime_assets/tools/g1_pico_scene_reset.py",
+      "sha256": "f6ceff7cedc46f3463dd9bb6f47b06ab8ed43d576eb0214dd601b048a8732ddb"
+    },
+    {
+      "path": "runtime_assets/tools/g1_pico_sdk_clients.py",
+      "sha256": "34f7f143aff7fd77ee7d8de9eec57e5ce04c9f9f5248da1616edd48a7f7082b8"
+    },
+    {
+      "path": "runtime_assets/tools/g1_pico_tracking_guard.py",
+      "sha256": "34dae315621553f8187bf4745f2e2bfc19b0e35c2633461f439ba5ee3e7c6624"
+    },
+    {
+      "path": "runtime_assets/tools/g1_policy_api.py",
+      "sha256": "add02339b137e29a311c16a2fdd5d856c28c68236aeef3b482953daa3dea4393"
+    },
+    {
+      "path": "runtime_assets/tools/g1_policy_camera_view.py",
+      "sha256": "6604e401e6b35a734a9a2fc13aead6c6173741c00f3852b4b5f9677754ebe148"
+    },
+    {
+      "path": "runtime_assets/tools/g1_policy_checkpoint_identity.py",
+      "sha256": "8e60351202cdbd0923af2014167efa4a7f7fad3c44bad4ea2ceaf65b07888b9c"
+    },
+    {
+      "path": "runtime_assets/tools/g1_policy_rtc.py",
+      "sha256": "cc31f052b7f8ccbb5a7138cae72b54279816fecdaa0cda43f7e00ccbbe7cf2a4"
+    },
+    {
+      "path": "runtime_assets/tools/g1_policy_stream.py",
+      "sha256": "aeafef97c05278592da9f1f62fc0193e2c0482ddeeeafb830cfe6ae15ab010ac"
+    },
+    {
+      "path": "runtime_assets/tools/g1_pose_alignment.py",
+      "sha256": "aa9660e761c50f504b6d05fb0abb0fd3a96d542e1007556917711b14846d6f36"
+    },
+    {
+      "path": "runtime_assets/tools/g1_pose_trace.py",
+      "sha256": "ee505ea62a2402336f657e140f5beca1c39d203f37d730c6d6561cfa77db8dea"
+    },
+    {
+      "path": "runtime_assets/tools/g1_r10_cart_scoring.py",
+      "sha256": "3912dcd10f02c1818cc1d72666bef9b8af4219906ab1f52011b6158b2345a0d1"
+    },
+    {
+      "path": "runtime_assets/tools/g1_realtime_gc.py",
+      "sha256": "d6437853febe57ec4c435fc664a1c91783ba80ea89b15d90efda6876460c9b82"
+    },
+    {
+      "path": "runtime_assets/tools/g1_recoverable_deviations.py",
+      "sha256": "1564569aa5c3292a52861b1f004988f434c559e7267db9cb079737faa18b1721"
+    },
+    {
+      "path": "runtime_assets/tools/g1_render_paths.py",
+      "sha256": "aee72d915c06c6ab254198039120b39702b14e77fdf72dab1815b983c791d2f9"
+    },
+    {
+      "path": "runtime_assets/tools/g1_scene_appearance.py",
+      "sha256": "b28084cdf29cbf67a15391e4cd8958da88cd19b6a8168d55004ffdb5f665b403"
+    },
+    {
+      "path": "runtime_assets/tools/g1_scene_appearance_mjcf.py",
+      "sha256": "9d8fa6b7d47464658c332f7cf3bb5c95d567f3c9dc1b99faa63256887ef54fc7"
+    },
+    {
+      "path": "runtime_assets/tools/g1_scene_appearance_usd.py",
+      "sha256": "7ac098675d879e29a538aeda589f6cac80a2d463a5e401adc61ef70184edc2df"
+    },
+    {
+      "path": "runtime_assets/tools/g1_scene_appearance_uv.py",
+      "sha256": "5047c9fa9d20ec2c783509f282d4bd4ba3c38e567c13e6f9f22028d4af83764d"
+    },
+    {
+      "path": "runtime_assets/tools/g1_scene_appearance_uv_usd.py",
+      "sha256": "6284f84567e9d667778e560a39232b43c3c33f4e5d85e9b71fe5468842e50c88"
+    },
+    {
+      "path": "runtime_assets/tools/g1_scene_recording.py",
+      "sha256": "fbc40ddfec022513d658e175aa2fe1cd71769f777a6013a737a650b0f17d7633"
+    },
+    {
+      "path": "runtime_assets/tools/g1_scoring_copy.py",
+      "sha256": "e266a4cfce967c8c2c6a90e8e732eb8c11beeba3f18dd96ea6f80f552c078858"
+    },
+    {
+      "path": "runtime_assets/tools/g1_scoring_observer.py",
+      "sha256": "7ee4411768266d1dbd350e6cc570223cba18a0769da908db6f1f4ba107fa2133"
+    },
+    {
+      "path": "runtime_assets/tools/g1_scoring_panel.py",
+      "sha256": "e943b906d7c6b31511a8399e79879efe6a56aec89a3b1ffd2f8808c1622456d0"
+    },
+    {
+      "path": "runtime_assets/tools/g1_scoring_runtime.py",
+      "sha256": "4f455f7f66fdbd264e0112db2e38705ad30cb4524e562514c23e909c7031c8cb"
+    },
+    {
+      "path": "runtime_assets/tools/g1_sim_pause.py",
+      "sha256": "e6433d5b9fe6506c8b8497f1fea8fc4d0d4483125a12fbcaff9831c15caef54d"
+    },
+    {
+      "path": "runtime_assets/tools/g1_smoke_test.py",
+      "sha256": "4ce50c9956c50f6fcd135bbe03f7a9aa511ab617304d457faf0b756e32506420"
+    },
+    {
+      "path": "runtime_assets/tools/g1_sonic_collection.py",
+      "sha256": "41fa402de83c041655c512fe9ba843d8ab459a5a3227dadfe2611df17341a563"
+    },
+    {
+      "path": "runtime_assets/tools/g1_sonic_data_exporter.py",
+      "sha256": "87b3be22c351996a3023324d1d752d3d66ce46c15681dc71030e80fe1ecee5d2"
+    },
+    {
+      "path": "runtime_assets/tools/g1_sonic_dds_worker.py",
+      "sha256": "2e2b396040f3a2ac7e95aef8421c9502a1f8c77dd8b255c071a5f60ca3d0c25c"
+    },
+    {
+      "path": "runtime_assets/tools/g1_sonic_demo.py",
+      "sha256": "71ca7e430832113d438c9392a6c6b4e3021ec11968cf9a06362a18a235fcc50e"
+    },
+    {
+      "path": "runtime_assets/tools/g1_sonic_instances.py",
+      "sha256": "b080ea96a9c4199e91ca6d99fe725c311c30ca739db8e60cd0f8d8eff1475f5e"
+    },
+    {
+      "path": "runtime_assets/tools/g1_sonic_pico.py",
+      "sha256": "23b55b02897a1ff153ef609553e90ae8a06fbae6c75acb44add97be4b6c21403"
+    },
+    {
+      "path": "runtime_assets/tools/g1_sonic_policy_runner.py",
+      "sha256": "ec2436b3a5baacb213cce39636d2e7f3916cbdf8e4c20b4fbdb720e1aa0daf4e"
+    },
+    {
+      "path": "runtime_assets/tools/g1_spatial_case_io.py",
+      "sha256": "66ed898e3b94fbe139fe6d6111ecdc53935c35a3ecbdfb3ea18fbc52a4a90623"
+    },
+    {
+      "path": "runtime_assets/tools/g1_spatial_randomization.py",
+      "sha256": "ac0a773dc7e9626afc2ddfdbe605a86dbaaa5d21d404a7fbdc2aa6c8278f69b0"
+    },
+    {
+      "path": "runtime_assets/tools/g1_step_efficiency.py",
+      "sha256": "3acd18fab78b0d976317b996336b980691fd010e9ac1077779511029b4f38d5c"
+    },
+    {
+      "path": "runtime_assets/tools/g1_tactile.py",
+      "sha256": "f8698673144d9f3727812248b993bd5b63fec3ecc2172f2a7832083df1c79712"
+    },
+    {
+      "path": "runtime_assets/tools/g1_tactile_view.py",
+      "sha256": "36a024c76f8d1f680aa4ea0d4f4637ebe97bdb36f736f51530de7d00a3b335f7"
+    },
+    {
+      "path": "runtime_assets/tools/g1_task_scoring.py",
+      "sha256": "bd0c7bf94fb02b24e886ade87239d0d9553d94ac9cb2e2754daee6f9d47e3569"
+    },
+    {
+      "path": "runtime_assets/tools/g1_taxel_layout.py",
+      "sha256": "c9701e4be2a51d95bb5140180aa0d875b0c818b9329f72a3621bf713e9e3dd7f"
+    },
+    {
+      "path": "runtime_assets/tools/g1_teleop_monitor.py",
+      "sha256": "eacac7b6c4cd9b7915500033e04c96ea1ac2611145b3f9830a017b7f13e53b15"
+    },
+    {
+      "path": "runtime_assets/tools/g1_viewer.py",
+      "sha256": "41406838e71a26b8b55bdda08800bcdf6f7a00672c35831aeb760d0d49b548d3"
+    },
+    {
+      "path": "runtime_assets/tools/g1_wrist_camera_mounts.py",
+      "sha256": "c2e48eb4da8ef5592b5a63f1f82ef2582734ebacd2a9f9cccd4cbce4c6ae9fec"
+    },
+    {
+      "path": "runtime_assets/tools/h02_render_startup_retry.py",
+      "sha256": "a59c024377121b56d479d9e8789c15da84b12ec1e543538d2d3725783354fdec"
+    },
+    {
+      "path": "runtime_assets/tools/import_reference_apartment_scene.py",
+      "sha256": "9aaf14ccceaa1a99b3dea2393d6621415a77e12cf59af52f782117abf5717278"
+    },
+    {
+      "path": "runtime_assets/tools/import_t001_scene.py",
+      "sha256": "09a9db0178954836ef41ff5620090b3f85d5ee9f1ebabe56ec20187d2cc091a3"
+    },
+    {
+      "path": "runtime_assets/tools/observe_g1_camera_stream.py",
+      "sha256": "c313cdf6f2ae2e16a23c395c9643ba2b3a5b9d1f88796ee6ce510d3588ab9056"
+    },
+    {
+      "path": "runtime_assets/tools/play_g1_action_dataset.py",
+      "sha256": "cd94dab9ece86d5e32acdf36f69fca2a76f1f9ddaf7c08f32ccfcdb26c70541a"
+    },
+    {
+      "path": "runtime_assets/tools/play_g1_scene_dataset.py",
+      "sha256": "39c88d1d2ab7c43039ee7911280ee8943cc11061c6754679b32aff57308024ef"
+    },
+    {
+      "path": "runtime_assets/tools/policy_adapters/__init__.py",
+      "sha256": "4545e27321693b9e8aeb0557403eaac34253ac53c5697248c43f5f3b3ac9a061"
+    },
+    {
+      "path": "runtime_assets/tools/policy_adapters/groot_sonic.py",
+      "sha256": "917093018dbb961a64f058137bb5e738a7dba9e4e3ae043f1bfb38d338f902cc"
+    },
+    {
+      "path": "runtime_assets/tools/prepare_H01_clean.py",
+      "sha256": "fb6d7aadbc8bccdb0ce9a0e1d3b5077444cb6a9b7f66de8012de373d8749b81d"
+    },
+    {
+      "path": "runtime_assets/tools/prepare_H02_clean.py",
+      "sha256": "d289d4facb7aea479324f1a949eedcd139a0323bbbf431f8e7c9b56276ba7c27"
+    },
+    {
+      "path": "runtime_assets/tools/prepare_H02_training_view.py",
+      "sha256": "cd9f32d474c2c0a34bbe0649d3e340322320052f01f96915521a3c5e00bfc4f0"
+    },
+    {
+      "path": "runtime_assets/tools/render_H01_clean_batches.py",
+      "sha256": "74475636b918b1bb649943746a79e520c760634f13b674d0397705d66dd94bf8"
+    },
+    {
+      "path": "runtime_assets/tools/render_H02_clean_batches.py",
+      "sha256": "672c85acc9a0c854dddf5cad09f08e9a83f0817a7a2982e8061d9e290e916d50"
+    },
+    {
+      "path": "runtime_assets/tools/render_g1_deferred_dataset.py",
+      "sha256": "1fd5cc61bcc6c6d0a8a24df3077af9a5a4366099ab556550e0551a124afa2329"
+    },
+    {
+      "path": "runtime_assets/tools/replay_H01_continuity_20261106.py",
+      "sha256": "7f8f7a18b58b2478f7842e3c624c59829e8f52a597ca0799ccdb2528f6e82082"
+    },
+    {
+      "path": "runtime_assets/tools/replay_H01_continuity_fast_20261106.py",
+      "sha256": "bf7189049c5b9352b61e5404bb2f74604eeccb6a23b950be5cf7e7e8b7e283ac"
+    },
+    {
+      "path": "runtime_assets/tools/replay_g1_dataset.py",
+      "sha256": "08e2ad82211c404da48afefb4e790a7f05e542763103ef43071ca1d70d6bc22f"
+    },
+    {
+      "path": "runtime_assets/tools/replay_g1_motion_quality.py",
+      "sha256": "e273c5d7b9544b5378b9c0d99d8c91d44b727b04f6eeb7eb281d544b11d93b2e"
+    },
+    {
+      "path": "runtime_assets/tools/rescore_g1_policy_eval.py",
+      "sha256": "1a3ae7dbbdf2b2e71a45333a15edb5a05cd3f9601cfd804cbc08c8c291280954"
+    },
+    {
+      "path": "runtime_assets/tools/reuse_H01_isaac_verified_20261106.py",
+      "sha256": "0aaf2414ce9fdb36a0e8766d76c30ddc2f633ea3cc56d4303c2259030f7b93c5"
+    },
+    {
+      "path": "runtime_assets/tools/robocasa_download_assets.py",
+      "sha256": "68d2ed96278dd06d95e7c02b7fc29d8b9180aa484ce92962c14a2ea1bb4a7fbf"
+    },
+    {
+      "path": "runtime_assets/tools/robocasa_range_download.py",
+      "sha256": "59efed0a8b531193357b49b7a20d95d87e73cc4feb4be559d7b140b5993fffab"
+    },
+    {
+      "path": "runtime_assets/tools/robocasa_smoke_test.py",
+      "sha256": "e2b36df371b9d90857581e997f16dda3c9081676f9902f86768df33b8f1f3171"
+    },
+    {
+      "path": "runtime_assets/tools/run_H02_head48_pipeline.py",
+      "sha256": "c580cbb69f87b13f1ddd9c9e6533c059da59205788752f0f4660b60971ed1a35"
+    },
+    {
+      "path": "runtime_assets/tools/sonic_cpu_backend/__init__.py",
+      "sha256": "54005c83399f88c010942a504bfbe63d36b0bb0f599538d88ed37473d917fb83"
+    },
+    {
+      "path": "runtime_assets/tools/sonic_cpu_backend/sim_pause_patch.py",
+      "sha256": "8de52b9ab65a5ce245d1ab40e9a7c33f738f2df9f20f5cbcbe48287a24489353"
+    },
+    {
+      "path": "runtime_assets/tools/sonic_cpu_backend/test_sim_pause.py",
+      "sha256": "5a9344aaba13aac0c4e183b5378ff42c8a7a30400a278ccd3b8a65955c3daf19"
+    },
+    {
+      "path": "runtime_assets/tools/test_factory_task_physics.py",
+      "sha256": "5143be9e620e5282b8fc28e4deb15a2278ef3c0ef76ad7a01970340db196e122"
+    },
+    {
+      "path": "runtime_assets/tools/test_g1_humanoidbench_perf.py",
+      "sha256": "758487bc600a14da4225c6300385daf3a1d049fce1f0b32fe5fd8f44ba71de60"
+    },
+    {
+      "path": "runtime_assets/tools/test_g1_humanoidbench_timing.py",
+      "sha256": "45d7a8f4bc057ce36345427b8fd2e2e3793faaf01884b08e05efc67675482b79"
+    },
+    {
+      "path": "runtime_assets/tools/test_g1_sim_pause.py",
+      "sha256": "3d6938a2f579bfced00ddc1762c286d477aedf332090027b6d812cd52b90fd2d"
+    },
+    {
+      "path": "runtime_assets/tools/test_operation_regions.py",
+      "sha256": "6abe9c2a59998c43f91c23d1da88e2d2d05308e9da79fc96928efc4a75bfc729"
+    },
+    {
+      "path": "runtime_assets/tools/test_retail_task_physics.py",
+      "sha256": "b009b8b0169d2711083588b7418a542cfc0d4ff08701f819bb6a29f73ef91f73"
+    },
+    {
+      "path": "runtime_assets/tools/view_humanoidbench_task.py",
+      "sha256": "42b1555d6b7af6cd48c5739dbd349847288e7c549036edbe4beb146550410cc7"
+    },
+    {
+      "path": "runtime_assets/tools/view_reference_apartment.py",
+      "sha256": "710a383b57d3b3e15375798c3040d176076f31bdedb99518e96ea03d120cb445"
+    },
+    {
+      "path": "task-numbering.json",
+      "sha256": "bc96b3429ddd2d65b7344699998536e6eb167132107bb583eb821caf877c3aee"
+    }
+  ],
+  "roboexperience_files": [
+    {
+      "path": "src/roborag/graph_bank.py",
+      "sha256": "39e8d4b9bbd64e1b73f7a0bbac5cf65d68ae1a4bd497d179624a39ff7ebe54d5"
+    },
+    {
+      "path": "src/roborag/graph_retrieval.py",
+      "sha256": "95af746a95244930cb1408a14ef13f8889a78a82612b0f43d9d5d31f099a61a4"
+    },
+    {
+      "path": "src/roborag/graph_chunks.py",
+      "sha256": "80de94ff01d4bb0e3f1bbf54eaea9921278a297ff635d482a9078883a95c8a9f"
+    }
+  ],
+  "controller_weights": [
+    {
+      "path": "runtime_assets/humanoidbench/models/groot_wbc/GR00T-WholeBodyControl-Balance.onnx",
+      "sha256": "f645da599d4ca3d29ed273c8f4712620bb680d34977469ca3aeabe5bb9631c18"
+    },
+    {
+      "path": "runtime_assets/humanoidbench/models/groot_wbc/GR00T-WholeBodyControl-Walk.onnx",
+      "sha256": "7c82255b6905ffcc4468fa7f8ddcf7b70db168cf1042107ccab887cb6a8e5407"
+    }
+  ],
+  "benchmark_manifest_sha256": "92ba7697abc76181d4ea7b3d8b35a7e8cecd476cc969f6cc74aa67a0ee067a22"
+}
