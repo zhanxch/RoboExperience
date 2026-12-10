@@ -1,0 +1,15 @@
+{
+  "benchmark_bundle": "/absolute/workspace/full40-delivery/bundle",
+  "scenes": "/absolute/workspace/physics/full40",
+  "task": "H01",
+  "controller": "groot",
+  "trial": 1,
+  "experience_bank": "/absolute/workspace/experience/H01/bank.json",
+  "camera": "isaac",
+  "max_model_calls": 250,
+  "max_control_steps": 9000,
+  "record_replay": false,
+  "save_observation_images": false,
+  "scoring_profile": "phase_completion",
+  "execution_profile": "legacy_full40"
+}

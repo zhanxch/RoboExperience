@@ -1,0 +1,52 @@
+{
+  "dataset_repository": "https://huggingface.co/datasets/HumanoidLab/HumanoidDojo",
+  "archive_name": "HumanoidDojo_40tasks_5trajectories_each_50Hz_20261130.zip",
+  "archive_member": "Apartment/H01/samples/01/episode_000005.parquet",
+  "source_episode_index": 5,
+  "complete_frame_count": 522,
+  "source_frequency_hz": 50,
+  "source_scene_member": "Apartment/H01/samples/01/episode_000005.jsonl",
+  "original_scene_stream_sha256": "2d3554445eae4d233a3b35097aa78a45c3a1852063162a29eedb8fbd3d2ddcd6",
+  "scene_stream_transform": "Only snapshot.manifest_path removed; all recorded numerical states retained.",
+  "historical_outcome": {
+    "task_id": "H01",
+    "task_name": "抱起桌面上的纸箱",
+    "status": "success",
+    "success": true,
+    "terminal_reason": "",
+    "rubric_version": "2026-11-01-functional-k-v3"
+  },
+  "historical_outcome_receipt_sha256": "4d15fad80d401da5ebcc2cac6d458ad76907e88e4d9a21183248fb177a70856a",
+  "image_source": {
+    "renderer": "Isaac Sim RTX realtime",
+    "source_video_sha256": "aa1ad77e296bb9541cdcc5fa6735cab0a8033deda8d09f0b62449aa160fc77ce",
+    "video_source_frames": [
+      0,
+      25,
+      50,
+      75,
+      100,
+      125,
+      150,
+      175,
+      200,
+      225,
+      250,
+      275,
+      300,
+      325,
+      350,
+      375,
+      400,
+      425,
+      450,
+      475,
+      500,
+      521
+    ],
+    "physics_steps": 0,
+    "current_benchmark_validated": false,
+    "exact_source_visual_geometry": false,
+    "limitation": "Historical saved-state visualization in V3 Isaac assets; not a new physical execution or current success proof."
+  }
+}
