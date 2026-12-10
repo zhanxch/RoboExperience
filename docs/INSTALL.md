@@ -7,8 +7,8 @@
 在计划存放代码的工作目录中，克隆本项目的独立分支：
 
 ```bash
-git clone --branch roboexperience-dojo --single-branch \
-  https://github.com/kangjiaxu639/RoboExperience.git RoboExperience-HumanoidDojo
+git clone --branch benchmark/humanoid-dojo --single-branch \
+  https://github.com/zhanxch/RoboExperience.git RoboExperience-HumanoidDojo
 cd RoboExperience-HumanoidDojo
 
 python3 -m venv .venv
@@ -227,7 +227,7 @@ python scripts/run_sequence.py --config configs/h01.local.json \
 在本项目目录中获取分支更新：
 
 ```bash
-git pull --ff-only origin roboexperience-dojo
+git pull --ff-only origin benchmark/humanoid-dojo
 python -m pip install -e '.[dataset,simulation]'
 ```
 
